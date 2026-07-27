@@ -14,28 +14,6 @@ The project collects public LinkedIn job listings, extracts skills and seniority
 
 ![Screenshot of the dashboard](docs/images/dashboard.jpg)
 
-## Pipeline
-
-```text
-Playwright
-→ Raw JSON
-→ OpenRouter
-→ PostgreSQL
-→ Streamlit
-```
-
-Apache Airflow runs the pipeline through two tasks:
-
-```text
-extract_jobs
-→ enrich_and_load_jobs
-```
-
-The first task collects job listings and full descriptions with Playwright.
-
-The second task checks for existing records, extracts technical skills and seniority levels, and stores new jobs in PostgreSQL.
-
-Completed JSON batches move to the processed folder. Incomplete batches stay in the raw folder and can be processed again.
 
 ## Main features
 
