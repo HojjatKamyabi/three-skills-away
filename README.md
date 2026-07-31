@@ -127,6 +127,7 @@ The dashboard includes:
 - Unique companies
 - Unique technical skills
 - Seniority levels
+- Location filter
 - Top skills
 - Top hiring companies
 - Company and seniority filters
