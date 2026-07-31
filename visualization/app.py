@@ -78,7 +78,13 @@ def normalize_skills(skills_data):
                 
     return normalized
 
-def apply_filters(df, selected_companies, selected_seniority, search_text):
+def apply_filters(
+    df,
+    selected_companies,
+    selected_seniority,
+    selected_locations,
+    search_text,
+):
     filtered_df = df.copy()
     
     if selected_companies:
@@ -89,6 +95,15 @@ def apply_filters(df, selected_companies, selected_seniority, search_text):
     if selected_seniority:
         filtered_df = filtered_df[
             filtered_df["seniority_level"].fillna("").isin(selected_seniority)
+        ]
+
+    if selected_locations:
+        filtered_df = filtered_df[
+            filtered_df["location"]
+            .fillna("")
+            .astype(str)
+            .str.strip()
+            .isin(selected_locations)
         ]
         
     search_text = search_text.strip()
@@ -155,13 +170,27 @@ def main():
     
     all_companies = sorted(df['company'].dropna().unique().tolist())
     all_seniority = sorted(df['seniority_level'].dropna().unique().tolist())
+    all_locations = sorted(
+        {
+            str(location).strip()
+            for location in df["location"].dropna()
+            if str(location).strip()
+        }
+    )
     
     with st.sidebar:
         selected_companies = st.multiselect("Company", options=all_companies, default=[])
         selected_seniority = st.multiselect("Seniority", options=all_seniority, default=[])
+        selected_locations = st.multiselect("Location", options=all_locations, default=[])
         search_text = st.text_input("Search (Title, Company, Location)")
         
-    filtered_df = apply_filters(df, selected_companies, selected_seniority, search_text)
+    filtered_df = apply_filters(
+        df,
+        selected_companies,
+        selected_seniority,
+        selected_locations,
+        search_text,
+    )
     
     all_filtered_skills_lower = {}
     for skills_list in filtered_df['parsed_skills']:
