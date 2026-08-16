@@ -152,3 +152,5 @@ The dashboard reads from the `linkedin_germany` database.
 - Job locations may use different regional names
 - The default batch size is intentionally small
 
+
+# This is a personal project only for learning purposes.
