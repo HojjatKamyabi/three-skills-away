@@ -1,156 +1,109 @@
-# LinkedIn Job Market Analysis
+# jobmarket: AI and data-engineering jobs in Germany
 
-A data pipeline for studying technical skill demand in the German job market.
+[![CI](https://github.com/HojjatKamyabi/Linkedin_Market_Analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/HojjatKamyabi/Linkedin_Market_Analysis/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-The project collects public LinkedIn job listings, extracts skills and seniority levels with a language model, stores the results in PostgreSQL, and presents them in a Streamlit dashboard.
+A small, reproducible tool that collects AI, ML and data-engineering job ads in Germany
+from official and public sources, stores every run unchanged, and shows the market in a
+dashboard. An optional LLM step extracts required skills and seniority.
 
-## Screenshots
+> **Status:** `3.0.0-alpha.2`, a rewrite of the earlier LinkedIn/Airflow pipeline.
+> Collection, storage and the dashboard work; better AI extraction, a browser extension and
+> an evaluation of extraction quality are next (see [Roadmap](#roadmap)).
 
-### Airflow pipeline
+## Quick start
 
-![Screenshot of the successful airflow dag](docs/images/airflow.jpg)
-
-### Germany job market dashboard
-
-![Screenshot of the dashboard](docs/images/dashboard.jpg)
-
-
-## Main features
-
-- Searches for public job listings in Germany
-- Extracts full job descriptions with Playwright
-- Uses structured model output for skills and seniority
-- Checks for duplicates before model calls
-- Stores results in PostgreSQL
-- Preserves incomplete batches for another attempt
-- Runs through Apache Airflow
-- Shows results in a Streamlit dashboard
-
-## Technology
-
-- Python 3.10
-- Apache Airflow
-- Playwright
-- OpenRouter
-- PostgreSQL
-- Docker Compose
-- Streamlit
-- Plotly
-- Pandas
-
-## Setup
-
-### Requirements
-
-You need:
-
-- Docker with Docker Compose
-- An OpenRouter API key
-
-### Windows
-
-```powershell
-.\scripts\setup.ps1
-```
-
-### Linux and macOS
+You need [uv](https://docs.astral.sh/uv/getting-started/installation/) (it installs the right
+Python for you).
 
 ```bash
-chmod +x scripts/setup.sh
-./scripts/setup.sh
+git clone https://github.com/HojjatKamyabi/Linkedin_Market_Analysis.git
+cd Linkedin_Market_Analysis
+uv sync --all-extras            # install everything from uv.lock
+
+uv run jobmarket collect        # fetch new jobs, save raw files, load the database
+uv run jobmarket app            # open the dashboard in your browser
 ```
 
-Add your OpenRouter key to `.env`:
+A first run takes a few minutes, because the tool waits one second between requests.
 
-```env
-LLM_API_KEY=your_openrouter_key
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `jobmarket collect` | Fetch matching jobs from all enabled sources into `data/raw/<run_id>/`, then load them |
+| `jobmarket load` | Load raw runs that are not in the database yet |
+| `jobmarket load --rebuild` | Rebuild the database from all raw runs (e.g. after a parser fix) |
+| `jobmarket stats` | Jobs per source, unique jobs, first and last seen |
+| `jobmarket extract` | Extract skills and seniority with an LLM (needs `LLM_API_KEY`, see `.env.example`) |
+| `jobmarket app` | Open the Streamlit dashboard |
+
+Add `--config path/to/file.yaml` to use other settings, and `-v` for more detail.
+
+## Settings
+
+Everything is in [`config/config.yaml`](config/config.yaml): search keywords, the title
+keywords a job must match, posting age, limits per source, which sources are on, and the
+LLM model. Company job boards are listed in [`config/companies.yaml`](config/companies.yaml);
+add a company with its board name (`slug`) to include it.
+
+## Sources
+
+| Source | Access | Notes |
+| --- | --- | --- |
+| [Bundesagentur für Arbeit](https://github.com/bundesAPI/jobsuche-api) | Public API | Largest German job database; keyword search plus full ad text |
+| [Arbeitnow](https://www.arbeitnow.com/blog/job-board-api) | Public API | Feed of tech and English-language jobs; filtered locally |
+| Greenhouse, Ashby, Personio | Public company job boards | Where tech companies post first; Ashby often includes salary |
+
+All of them allow automated access in their `robots.txt`. LinkedIn does not
+([decision 0002](docs/decisions/0002-retire-automated-linkedin-collection.md)); it will be
+covered through user-driven capture in the browser extension. How each source was chosen
+is in [decision 0001](docs/decisions/0001-job-sources.md).
+
+## Data and reproducibility
+
+- **Raw store:** each run is a folder in `data/raw/` with what every source returned and a
+  `run.json` holding the version and full settings. These files are never changed
+  ([format](docs/raw-format.md)).
+- **Database:** `data/jobs.duckdb` is built from the raw store and can be rebuilt at any
+  time. Each job keeps `first_seen` and `last_seen`; the `jobs_unique` view counts an ad
+  once when it appears on several sources.
+- **Pinned dependencies:** `uv.lock` fixes every package version.
+- **Personal data:** recruiter details are not saved; e-mail addresses and phone numbers are
+  removed from ad texts. `data/` is ignored by Git, and only aggregated results should be
+  shared.
+
+You can query the database directly, e.g. from Python or R (`duckdb` package):
+
+```sql
+SELECT company, count(*) AS jobs FROM jobs_unique GROUP BY company ORDER BY jobs DESC;
 ```
 
-Build and start the services:
+## Development
 
 ```bash
-docker compose build
-docker compose up -d
+uv run pytest                    # offline tests, a few seconds
+uv run pytest -m live            # a few real requests per source
+uv run pre-commit install        # lint and format checks before each commit
 ```
 
-## Access
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and how to add a source.
 
-Airflow:
+## Roadmap
 
-<http://localhost:8880>
+1. ~~Clean foundation~~ and ~~sources and raw format~~ (this release)
+2. AI extraction v2: custom fields, any OpenAI-compatible provider, caching, skill aliases
+3. Browser extension: settings page, capture from StepStone, Indeed and LinkedIn
+4. Evaluation: about 100 hand-labelled ads, precision/recall/F1 per field and model
+5. Trends, analysis reports (Quarto, R/Python) and weekly scheduled runs
+6. v3.0.0 release with documentation and a citable DOI
 
-Streamlit:
+## History
 
-<http://localhost:8501>
+Versions up to `v2.1.0` were a LinkedIn-only pipeline with Airflow, PostgreSQL and Power
+BI/Streamlit dashboards. That code is in the git history; see [CHANGELOG.md](CHANGELOG.md).
 
-The Airflow username and password are set in `.env`:
+## Licence and citation
 
-```env
-AIRFLOW_ADMIN_USERNAME=admin
-AIRFLOW_ADMIN_PASSWORD=your_password
-```
-
-## Run the pipeline
-
-1. Open Airflow.
-2. Find `linkedin_data_pipeline`.
-3. Unpause it if needed.
-4. Trigger a new run.
-5. Wait for both tasks to finish.
-6. Open Streamlit and refresh the data.
-
-## Search settings
-
-The default search looks for Data Engineer jobs in Germany:
-
-```env
-LINKEDIN_JOB_TITLE=Data Engineer
-LINKEDIN_LOCATION=Germany
-MAX_JOBS_TO_EXTRACT=3
-```
-
-You can change the job title and limit in `.env`.
-
-After changing these settings, recreate the scheduler:
-
-```bash
-docker compose up -d --force-recreate airflow_scheduler
-```
-
-Then trigger a new Airflow run.
-
-## Dashboard
-
-The dashboard includes:
-
-- Total jobs
-- Unique companies
-- Unique technical skills
-- Seniority levels
-- Location filter
-- Top skills
-- Top hiring companies
-- Company and seniority filters
-- Search by title, company, or location
-
-The dashboard reads from the `linkedin_germany` database.
-
-## Data handling
-
-- Secrets stay in `.env`
-- `.env` is ignored by Git
-- Existing jobs are checked before model calls
-- Completed batches move to `data/processed`
-- Incomplete batches remain in `data/raw`
-- Job descriptions and full links are not shown in the dashboard
-
-## Limitations
-
-- LinkedIn may change its public page structure
-- Some job pages may fail to load
-- Free OpenRouter models may fail temporarily
-- Job locations may use different regional names
-- The default batch size is intentionally small
-
-
-# This is a personal project only for learning purposes.
+MIT, see [LICENSE](LICENSE). To cite, use [CITATION.cff](CITATION.cff).
+This is a personal research project, not affiliated with any of the sources.
