@@ -1,0 +1,85 @@
+{
+  "ergebnisliste": [
+    {
+      "stellenangebotsart": "ARBEIT",
+      "stellenangebotsTitel": "Data Engineer (m/w/d) Geodatenmanagement",
+      "arbeitszeitVollzeit": true,
+      "eintrittszeitraum": {
+        "von": "2026-09-10"
+      },
+      "verguetungsangabe": "KEINE_ANGABEN",
+      "vertragsdauer": "UNBEFRISTET",
+      "stellenlokationen": [
+        {
+          "adresse": {
+            "plz": "10117",
+            "ort": "Berlin",
+            "region": "BERLIN",
+            "land": "DEUTSCHLAND"
+          },
+          "breite": 52.520904,
+          "laenge": 13.388769
+        }
+      ],
+      "veroeffentlichungszeitraum": {
+        "von": "2026-09-10"
+      },
+      "datumErsteVeroeffentlichung": "2026-09-10",
+      "aenderungsdatum": "2026-09-10T16:05:28.684",
+      "hauptberuf": "Data Engineer",
+      "firma": "aconium GmbH",
+      "referenznummer": "10001-1003688345-S",
+      "entfernung": 3,
+      "alleBerufe": [
+        "Data Engineer"
+      ]
+    },
+    {
+      "stellenangebotsart": "ARBEIT",
+      "stellenangebotsTitel": "Data Engineer (w/m/d)",
+      "arbeitszeitVollzeit": false,
+      "stellenlokationen": [
+        {
+          "adresse": {
+            "plz": "10178",
+            "ort": "Berlin",
+            "region": "BERLIN",
+            "land": "DEUTSCHLAND"
+          }
+        }
+      ],
+      "homeofficemoeglich": true,
+      "homeofficetyp": "NACH_VEREINBARUNG",
+      "veroeffentlichungszeitraum": {
+        "von": "2026-09-03"
+      },
+      "datumErsteVeroeffentlichung": "2026-09-03",
+      "externeURL": "https://www.get-in-it.de/jobsuche/p290571",
+      "hauptberuf": "Datenbankentwickler/in",
+      "firma": "con terra",
+      "referenznummer": "13644-290571-S",
+      "alleBerufe": [
+        "Datenbankentwickler/in"
+      ]
+    },
+    {
+      "stellenangebotsart": "ARBEIT",
+      "stellenangebotsTitel": "Werkstudent Marketing (m/w/d)",
+      "stellenlokationen": [
+        {
+          "adresse": {
+            "ort": "Hamburg",
+            "region": "HAMBURG",
+            "land": "DEUTSCHLAND"
+          }
+        }
+      ],
+      "datumErsteVeroeffentlichung": "2026-09-05",
+      "firma": "Example GmbH",
+      "referenznummer": "10001-1000000000-S"
+    }
+  ],
+  "maxErgebnisse": 3,
+  "page": 1,
+  "size": 50
+}

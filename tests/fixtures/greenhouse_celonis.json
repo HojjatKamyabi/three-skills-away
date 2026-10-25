@@ -1,0 +1,78 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/celonis/jobs/7814021003?gh_jid=7814021003",
+      "internal_job_id": 5778099003,
+      "location": {
+        "name": "Munich, Germany"
+      },
+      "metadata": [
+        {
+          "id": 4008575003,
+          "name": "Employment Type",
+          "value": "Regular - Unlimited",
+          "value_type": "single_select"
+        },
+        {
+          "id": 4080290003,
+          "name": "Recruiter",
+          "value": {
+            "name": "Jane Doe",
+            "email": "jane.doe@example.com",
+            "user_id": 1,
+            "employee_id": "00001"
+          },
+          "value_type": "user"
+        }
+      ],
+      "id": 7814021003,
+      "updated_at": "2026-09-30T08:39:15-04:00",
+      "requisition_id": "R14655",
+      "title": "Senior Data Engineer ",
+      "company_name": "Celonis",
+      "first_published": "2026-07-23T12:00:12-04:00",
+      "language": "en",
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Build data pipelines with Spark &amp;amp; Kafka.&lt;/p&gt;&lt;/div&gt;",
+      "departments": [
+        {
+          "id": 1,
+          "name": "Engineering"
+        }
+      ],
+      "offices": [
+        {
+          "id": 1,
+          "name": "Munich, Germany"
+        }
+      ]
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/celonis/jobs/7887061003?gh_jid=7887061003",
+      "location": {
+        "name": "Remote, US, Georgia"
+      },
+      "metadata": [
+        {
+          "id": 4080290003,
+          "name": "Recruiter",
+          "value": {
+            "name": "Jane Doe",
+            "email": "jane.doe@example.com",
+            "user_id": 1,
+            "employee_id": "00001"
+          },
+          "value_type": "user"
+        }
+      ],
+      "id": 7887061003,
+      "updated_at": "2026-10-06T14:49:46-04:00",
+      "title": "Account Executive - CPG",
+      "company_name": "Celonis",
+      "first_published": "2026-09-03T12:50:00-04:00",
+      "content": "&lt;p&gt;Sales role.&lt;/p&gt;"
+    }
+  ],
+  "meta": {
+    "total": 2
+  }
+}

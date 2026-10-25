@@ -1,0 +1,58 @@
+{
+  "data": [
+    {
+      "slug": "senior-analytics-engineer-finom-berlin-100001",
+      "company_name": "Finom",
+      "title": "Senior Analytics Engineer",
+      "description": "&lt;p&gt;You will own our &lt;strong&gt;dbt&lt;/strong&gt; models &amp;amp; metrics.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;SQL&lt;/li&gt;&lt;li&gt;Python&lt;/li&gt;&lt;/ul&gt;",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/finom/senior-analytics-engineer-finom-berlin-100001",
+      "tags": [
+        "Data Analytics"
+      ],
+      "job_types": [
+        "Full Time"
+      ],
+      "location": "Berlin, Berlin, Germany",
+      "created_at": 1791468286
+    },
+    {
+      "slug": "data-consultant-trainee-koln-und-leipzig-cologne-447040",
+      "company_name": "Heringer Consulting GmbH",
+      "title": "Data Consultant Trainee (m/w/d) | Köln und Leipzig",
+      "description": "<p>Trainee programme.</p>",
+      "remote": false,
+      "url": "https://www.arbeitnow.com/jobs/companies/heringer-consulting-gmbh/data-consultant-trainee-koln-und-leipzig-cologne-447040",
+      "tags": [
+        "IT"
+      ],
+      "job_types": [
+        "Traineeship"
+      ],
+      "location": "Cologne",
+      "created_at": 1791462666
+    },
+    {
+      "slug": "machine-learning-engineer-london-483519",
+      "company_name": "Example Ltd",
+      "title": "Machine Learning Engineer",
+      "description": "<p>London based.</p>",
+      "remote": false,
+      "url": "https://www.arbeitnow.co.uk/jobs/companies/example/machine-learning-engineer-london-483519",
+      "tags": [],
+      "job_types": [],
+      "location": "London",
+      "created_at": 1791464106
+    }
+  ],
+  "links": {
+    "first": "https://www.arbeitnow.com/api/job-board-api?page=1",
+    "last": null,
+    "prev": null,
+    "next": null
+  },
+  "meta": {
+    "current_page": 1,
+    "per_page": 325
+  }
+}
