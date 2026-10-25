@@ -1,41 +1,26 @@
-# Environments
-venv/
-.venv/
-env/
-
-# Python Cache
+# Python
 __pycache__/
 *.py[cod]
-*$py.class
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
 
-# Testing and Formatting Cache
+# Tools
 .pytest_cache/
 .ruff_cache/
 .coverage
 
-# Environment Variables
+# Secrets
 .env
-.env.local
+.env.*
+!.env.example
+.streamlit/secrets.toml
 
-# IDEs
+# Collected data stays on your machine (raw API answers can contain contact details)
+data/
+
+# Editors
 .vscode/
 .idea/
-
-# Distribution / Packaging
-dist/
-build/
-*.egg-info/
-
-# Generated Data
-data/raw/*
-data/processed/*
-.env
-.env.local
-data/raw/*
-data/processed/*
-airflow/logs/*
-.streamlit/secrets.toml
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!airflow/logs/.gitkeep
-.fresh-test/

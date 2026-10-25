@@ -1,0 +1,45 @@
+[project]
+name = "jobmarket"
+version = "3.0.0a2"
+description = "Collect and analyse AI and data-engineering job ads in Germany."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Hojjat Kamyabi" }]
+dependencies = [
+    "duckdb>=1.1",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+# Dashboard: `uv sync --extra app`
+app = ["pandas>=2.1", "plotly>=5.20", "streamlit>=1.50"]
+# LLM skill extraction: `uv sync --extra llm`
+llm = ["openai>=1.40", "python-dotenv>=1.0"]
+
+[project.scripts]
+jobmarket = "jobmarket.cli:main"
+
+[dependency-groups]
+dev = ["pre-commit>=3.7", "pytest>=8.0", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jobmarket"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = ["live: makes real network requests (run with `pytest -m live`)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
