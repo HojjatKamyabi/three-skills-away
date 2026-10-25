@@ -1,0 +1,50 @@
+# Settings for `jobmarket`. Every run saves a copy of these settings in data/raw/<run>/run.json,
+# so any result can be traced back to the exact settings that produced it.
+
+search:
+  # Keywords sent to sources that have a search (Bundesagentur für Arbeit).
+  queries:
+    - Data Engineer
+    - Machine Learning Engineer
+    - AI Engineer
+    - MLOps
+    - Analytics Engineer
+  # A job is kept only if its title contains one of these (whole words, any case).
+  title_keywords:
+    - data engineer
+    - data engineering
+    - analytics engineer
+    - machine learning
+    - ml engineer
+    - mlops
+    - ml ops
+    - ai engineer
+    - ai developer
+    - ki engineer
+    - ki entwickler
+    - llm
+    - data scientist
+    - data platform
+  location: null        # e.g. "Berlin" (Bundesagentur only); null = all of Germany
+  radius_km: 25         # used together with location
+  max_age_days: 7       # only ads published in the last N days (1-100)
+  max_jobs_per_source: 200
+
+sources:
+  arbeitsagentur: { enabled: true }
+  arbeitnow: { enabled: true, max_pages: 5 }
+  greenhouse: { enabled: true }   # companies listed in companies_file
+  ashby: { enabled: true }
+  personio: { enabled: true }
+
+companies_file: config/companies.yaml
+request_delay_s: 1.0    # pause between two requests to the same source
+
+storage:
+  raw_dir: data/raw          # one folder per run, never changed
+  database: data/jobs.duckdb # rebuilt from raw_dir at any time
+
+llm:
+  base_url: https://openrouter.ai/api/v1
+  model: openai/gpt-oss-20b:free
+  api_key_env: LLM_API_KEY   # name of the environment variable holding the key

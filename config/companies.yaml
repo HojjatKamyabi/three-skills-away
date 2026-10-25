@@ -1,0 +1,22 @@
+# Companies whose public job boards are read directly.
+# ats:  greenhouse | ashby | personio
+# slug: the company's id in the board URL, for example
+#   greenhouse  https://job-boards.greenhouse.io/<slug>
+#   ashby       https://jobs.ashbyhq.com/<slug>
+#   personio    https://<slug>.jobs.personio.de
+# Every board below answered on 2026-10-08. A board that disappears is skipped with a warning.
+
+companies:
+  - { name: Celonis, ats: greenhouse, slug: celonis }
+  - { name: Helsing, ats: greenhouse, slug: helsing }
+  - { name: GetYourGuide, ats: greenhouse, slug: getyourguide }
+  - { name: N26, ats: greenhouse, slug: n26 }
+  - { name: Flix, ats: greenhouse, slug: flix }
+  - { name: HelloFresh, ats: greenhouse, slug: hellofresh }
+  - { name: SumUp, ats: greenhouse, slug: sumup }
+  - { name: DeepL, ats: ashby, slug: deepl }
+  - { name: n8n, ats: ashby, slug: n8n }
+  - { name: Langdock, ats: ashby, slug: langdock }
+  - { name: Tacto, ats: ashby, slug: tacto }
+  - { name: Enpal, ats: ashby, slug: enpal }
+  - { name: Personio, ats: personio, slug: personio }
