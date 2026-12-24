@@ -18,7 +18,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv sync --locked
-      - run: uv run pytest -m live -v
+      # This log is public, and error messages can quote an ad. So it only names the checks that
+      # failed; run `uv run pytest -m live` on your own computer to see why.
+      - run: uv run pytest -m live -v --tb=no --no-summary
       - name: Open an issue if a source broke
         if: failure()
         env:
@@ -26,4 +28,4 @@ jobs:
         run: |
           gh issue create \
             --title "Canary: a live source check failed ($(date -u +%Y-%m-%d))" \
-            --body "See the run log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            --body "Which checks failed: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. To see why, run: uv run pytest -m live"
