@@ -15,7 +15,7 @@ import requests
 
 from jobmarket.models import Job, RawRecord
 from jobmarket.sources.base import Source
-from jobmarket.text import matches_title, to_date
+from jobmarket.text import to_date
 
 log = logging.getLogger(__name__)
 
@@ -54,7 +54,7 @@ class Arbeitsagentur(Source):
                 ref = item.get("referenznummer")
                 title = item.get("stellenangebotsTitel", "")
                 # The keyword search is broad, so keep only titles that really match.
-                if not ref or ref in seen or not matches_title(title, self.search.title_keywords):
+                if not ref or ref in seen or not self.title_matches(title):
                     continue
                 seen.add(ref)
                 yield self.record(ref, job_url(item), {"search": item, "detail": self.detail(ref)})

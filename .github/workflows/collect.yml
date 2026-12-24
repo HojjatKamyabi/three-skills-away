@@ -1,0 +1,66 @@
+# Every day: read all job sources and keep the ads in a private container on Azure. Each step is
+# a step of deploy/daily.py. Setup, cost and what to do when a run fails: deploy/README.md.
+#
+# This repository is public, and so are its logs, caches and artifacts. So the steps print counts
+# per source only, and nothing collected may be uploaded as an artifact or put into a cache.
+#
+# The run fails when a source that is switched on returns an error or nothing. What the other
+# sources returned is stored first. GitHub then emails whoever last changed the schedule below.
+name: Collect
+
+on:
+  schedule:
+    - cron: "23 4 * * *" # every day at 04:23 UTC; the full hour is busy and often delayed
+  workflow_dispatch: # by hand, from the Actions tab, on main
+
+# Nothing by default; the job asks for what it needs.
+permissions: {}
+
+# One run at a time may write to the storage.
+concurrency:
+  group: job-storage
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    name: Collect and store the ads
+    # Skipped until the storage is set up, and in forks.
+    if: ${{ vars.JOBS_ACCOUNT != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read # check out the code
+      id-token: write # sign in to Azure without a stored password (OpenID Connect)
+    env:
+      JOBS_ACCOUNT: ${{ vars.JOBS_ACCOUNT }}
+      JOBS_CONTAINER: ${{ vars.JOBS_CONTAINER }}
+    steps:
+      # Actions are pinned to a commit; the comment names its release.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: "0.13.13"
+          python-version: "3.12"
+      - name: Install from the lockfile
+        run: uv sync --locked --no-dev
+      - name: Read every source
+        id: collect
+        run: uv run --no-sync python deploy/daily.py collect
+      # After the collecting, which takes about 7 minutes and needs no access to the storage.
+      - name: Sign in to Azure
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true # the identity can reach one container and nothing else
+      - name: Copy the database from the container
+        run: uv run --no-sync python deploy/daily.py pull
+      - name: Load the new run
+        run: uv run --no-sync python deploy/daily.py load
+      - name: Add the new run to the container
+        run: uv run --no-sync python deploy/daily.py push
+      - name: Check every source
+        if: ${{ !cancelled() && steps.collect.outcome == 'success' }}
+        run: uv run --no-sync python deploy/daily.py check

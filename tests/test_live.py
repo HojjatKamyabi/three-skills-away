@@ -29,7 +29,8 @@ def first_jobs(name, config, n=3):
     return records
 
 
-@pytest.mark.parametrize("name", ["arbeitsagentur", "arbeitnow"])
+# The Arbeitsagentur is paused (decision 0004), so it gets no live requests either.
+@pytest.mark.parametrize("name", ["arbeitnow"])
 def test_search_sources_answer_and_parse(name, live_config):
     records = first_jobs(name, live_config)
     assert records, f"{name} returned no matching jobs"
@@ -38,7 +39,14 @@ def test_search_sources_answer_and_parse(name, live_config):
 
 
 @pytest.mark.parametrize(
-    ("ats", "slug"), [("greenhouse", "celonis"), ("ashby", "langdock"), ("personio", "personio")]
+    ("ats", "slug"),
+    [
+        ("greenhouse", "celonis"),
+        ("ashby", "langdock"),
+        ("lever", "finn"),
+        ("lever", "unzer"),  # on Lever's EU site
+        ("personio", "personio"),
+    ],
 )
 def test_company_boards_answer_and_parse(ats, slug, live_config):
     source = SOURCES[ats](Http(delay_s=1.0), live_config)

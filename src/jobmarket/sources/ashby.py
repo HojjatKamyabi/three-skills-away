@@ -10,7 +10,7 @@ from collections.abc import Iterator
 from jobmarket.config import Company
 from jobmarket.models import Job, RawRecord
 from jobmarket.sources.base import CompanyBoardSource
-from jobmarket.text import html_to_text, is_germany, matches_title, to_date
+from jobmarket.text import html_to_text, is_germany, to_date
 
 URL = "https://api.ashbyhq.com/posting-api/job-board/{slug}"
 INTERVAL = {"1 YEAR": "year", "1 MONTH": "month", "1 HOUR": "hour"}
@@ -32,7 +32,7 @@ class Ashby(CompanyBoardSource):
         for job in data.get("jobs", []):
             if job.get("isListed") is False:
                 continue
-            if not matches_title(job.get("title", ""), self.search.title_keywords):
+            if not self.title_matches(job.get("title")):
                 continue
             if not is_germany(*locations(job)):
                 continue

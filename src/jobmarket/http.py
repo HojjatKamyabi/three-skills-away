@@ -13,7 +13,7 @@ from jobmarket import __version__
 
 USER_AGENT = (
     f"jobmarket/{__version__} (research project; "
-    "+https://github.com/HojjatKamyabi/Linkedin_Market_Analysis)"
+    "+https://github.com/HojjatKamyabi/three-skills-away)"
 )
 
 
@@ -34,6 +34,7 @@ class Http:
             status_forcelist=(429, 500, 502, 503, 504),
             allowed_methods=("GET",),
             respect_retry_after_header=True,
+            raise_on_status=False,  # return the last answer, so callers can see its status
         )
         self.session = requests.Session()
         self.session.mount("https://", HTTPAdapter(max_retries=retry))
@@ -56,4 +57,6 @@ class Http:
     def get_text(self, url: str, params: dict | None = None, headers: dict | None = None) -> str:
         response = self.get(url, params=params, headers=headers)
         response.raise_for_status()
+        if "charset" not in response.headers.get("Content-Type", "").lower():
+            response.encoding = "utf-8"  # requests would assume Latin-1 and break umlauts
         return response.text

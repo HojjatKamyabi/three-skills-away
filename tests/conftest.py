@@ -21,6 +21,12 @@ def fixture_json(name: str):
     return json.loads((FIXTURES / name).read_text(encoding="utf-8"))
 
 
+def not_found() -> requests.Response:
+    response = requests.Response()
+    response.status_code = 404
+    return response
+
+
 class FakeHttp:
     """Stands in for jobmarket.http.Http: no network, answers from tests/fixtures."""
 
@@ -44,6 +50,10 @@ class FakeHttp:
             return fixture_json("greenhouse_celonis.json")
         if "ashbyhq.com/posting-api/job-board/langdock" in url:
             return fixture_json("ashby_langdock.json")
+        if "api.eu.lever.co/v0/postings/example" in url:
+            return fixture_json("lever_example.json")
+        if "lever.co" in url:  # Lever's other site, or a company that is on neither
+            raise requests.HTTPError("404 Client Error", response=not_found())
         raise requests.HTTPError(f"404 Client Error: Not Found for url: {url}")
 
     def get_text(self, url, params=None, headers=None):
@@ -64,6 +74,7 @@ def config(tmp_path: Path) -> Config:
                     {"name": "Celonis", "ats": "greenhouse", "slug": "celonis"},
                     {"name": "Closed Board", "ats": "greenhouse", "slug": "gone"},
                     {"name": "Langdock", "ats": "ashby", "slug": "langdock"},
+                    {"name": "Example", "ats": "lever", "slug": "example"},
                     {"name": "Personio", "ats": "personio", "slug": "personio"},
                 ]
             }
@@ -71,12 +82,29 @@ def config(tmp_path: Path) -> Config:
         encoding="utf-8",
     )
     base = load_config(REPO / "config" / "config.yaml")
+    llm = base.llm.model_copy(
+        update={
+            "delay_s": 0,
+            "prompt_file": REPO / "prompts" / "extract.md",
+            "skills_file": REPO / "config" / "skills.yaml",
+            "cache_dir": tmp_path / "llm_cache",
+        }
+    )
+    # Every source is on here, also a paused one: its parser is still tested on fixtures.
+    sources = base.sources.model_copy(
+        update={
+            "arbeitsagentur": base.sources.arbeitsagentur.model_copy(update={"enabled": True}),
+            "arbeitnow": base.sources.arbeitnow.model_copy(update={"page_delay_s": 0}),
+        }
+    )
     return base.model_copy(
         update={
+            "sources": sources,
             "companies_file": companies,
             "request_delay_s": 0,
             "storage": base.storage.model_copy(
                 update={"raw_dir": tmp_path / "raw", "database": tmp_path / "jobs.duckdb"}
             ),
+            "llm": llm,
         }
     )

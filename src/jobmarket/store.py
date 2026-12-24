@@ -1,8 +1,9 @@
 """The database: one DuckDB file built from the raw store.
 
-The database is a cache. It can always be deleted and rebuilt with ``jobmarket load --rebuild``,
-so there are no migrations: when the schema changes, ``SCHEMA_VERSION`` goes up and the store
-asks for a rebuild.
+The database is a cache. It can always be deleted and rebuilt: jobs from the raw files
+(``jobmarket load --rebuild``) and extracted fields from the LLM cache (``jobmarket extract``).
+So there are no migrations: when the schema changes, ``SCHEMA_VERSION`` goes up and the CLI
+rebuilds the database automatically.
 """
 
 from __future__ import annotations
@@ -17,8 +18,6 @@ from jobmarket.models import SCHEMA_VERSION, Job
 from jobmarket.text import dedupe_key
 
 TABLES = """
-CREATE TABLE IF NOT EXISTS meta (key VARCHAR PRIMARY KEY, value VARCHAR);
-
 CREATE TABLE IF NOT EXISTS runs (
     run_id VARCHAR PRIMARY KEY,
     started_at TIMESTAMP,
@@ -52,14 +51,22 @@ CREATE TABLE IF NOT EXISTS jobs (
     last_run VARCHAR
 );
 
+-- One row per job: the fields the LLM extracted (data, as JSON) and the skills mapped to
+-- canonical names: all of them, the must-haves as a list of groups (one skill of a group is
+-- enough) and the nice-to-haves. Rebuilt from data/llm_cache by `jobmarket extract` at no cost.
 CREATE TABLE IF NOT EXISTS extractions (
     uid VARCHAR PRIMARY KEY,
-    required_skills VARCHAR,
-    seniority_level VARCHAR,
+    cache_key VARCHAR,
+    provider VARCHAR,
     model_requested VARCHAR,
     model_served VARCHAR,
-    prompt_version VARCHAR,
-    extracted_at TIMESTAMP
+    prompt_hash VARCHAR,
+    extracted_at TIMESTAMP,
+    data VARCHAR,
+    skills VARCHAR,
+    must_have_skills VARCHAR,
+    nice_to_have_skills VARCHAR,
+    target_role VARCHAR
 );
 
 -- One row per real job: the same ad posted on several sources counts once.
@@ -70,6 +77,23 @@ SELECT * EXCLUDE (rn) FROM (
            row_number() OVER (PARTITION BY dedupe_key ORDER BY first_seen, uid) AS rn
     FROM jobs AS j
 ) WHERE rn = 1;
+
+-- Unique jobs with the most used extracted fields as columns (NULL if not extracted).
+CREATE OR REPLACE VIEW job_fields AS
+SELECT j.*,
+       json_extract_string(e.data, '$.role') AS role,
+       e.target_role,
+       json_extract_string(e.data, '$.seniority') AS seniority,
+       json_extract_string(e.data, '$.remote_policy') AS remote_policy,
+       json_extract_string(e.data, '$.german_level') AS german_level,
+       json_extract_string(e.data, '$.ad_language') AS ad_language,
+       e.skills,
+       e.must_have_skills,
+       e.nice_to_have_skills,
+       e.data AS extracted,
+       e.model_served
+FROM jobs_unique AS j
+LEFT JOIN extractions AS e USING (uid);
 """
 
 JOB_COLUMNS = [
@@ -81,10 +105,12 @@ JOB_COLUMNS = [
 
 # New job: insert. Known job: keep first_seen, move last_seen forward, and keep the content
 # (title, description, ...) from the most recent run, so ads edited by employers stay current.
+# All jobs of a run go in as one JSON list: row by row, a run of 500 jobs takes 10 s, not 0.3 s.
 _NEWER = "excluded.last_seen >= jobs.last_seen"
 UPSERT_JOB = f"""
 INSERT INTO jobs ({", ".join(JOB_COLUMNS)})
-VALUES ({", ".join("?" for _ in JOB_COLUMNS)})
+SELECT {", ".join(JOB_COLUMNS)}
+FROM (SELECT unnest(from_json(?::JSON, ?), recursive := true))
 ON CONFLICT (uid) DO UPDATE SET
     {
     ", ".join(
@@ -115,15 +141,18 @@ class Store:
         if str(path) != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.con = duckdb.connect(str(path))
-        self.con.execute(TABLES)
+        # Check the version before touching other tables: an old file may have other columns.
+        self.con.execute("CREATE TABLE IF NOT EXISTS meta (key VARCHAR PRIMARY KEY, value VARCHAR)")
         found = self.con.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()
-        if found is None:
-            self.con.execute("INSERT INTO meta VALUES ('schema_version', ?)", [SCHEMA_VERSION])
-        elif int(found[0]) != SCHEMA_VERSION:
+        if found is not None and int(found[0]) != SCHEMA_VERSION:
+            self.con.close()  # release the file so it can be deleted and rebuilt
             raise SchemaMismatch(
                 f"{path} uses schema {found[0]}, this version needs {SCHEMA_VERSION}. "
-                "Delete the file and run `jobmarket load --rebuild` to rebuild it from raw files."
+                "Any jobmarket command rebuilds it from the raw files automatically."
             )
+        self.con.execute(TABLES)
+        if found is None:
+            self.con.execute("INSERT INTO meta VALUES ('schema_version', ?)", [SCHEMA_VERSION])
 
     def close(self) -> None:
         self.con.close()
@@ -138,16 +167,21 @@ class Store:
         return {row[0] for row in self.con.execute("SELECT run_id FROM runs").fetchall()}
 
     def save_jobs(self, jobs: list[Job], run_id: str, seen_at: datetime) -> None:
-        rows = []
+        seen = seen_at.isoformat(sep=" ")
+        rows = {}  # one row per job: if a run has an ad twice, the later one counts
         for job in jobs:
-            values = job.model_dump()
+            values = job.model_dump(mode="json")
             key = dedupe_key(job.title, job.company, job.location)
-            rows.append(
-                [job.uid, *(values[c] for c in JOB_COLUMNS[1:16]), key, seen_at, seen_at]
-                + [run_id, run_id]
-            )
+            row = [job.uid, *(values[c] for c in JOB_COLUMNS[1:16]), key, seen, seen]
+            rows[job.uid] = dict(zip(JOB_COLUMNS, [*row, run_id, run_id], strict=True))
         if rows:
-            self.con.executemany(UPSERT_JOB, rows)
+            types = dict(
+                self.con.execute(
+                    "SELECT column_name, data_type FROM information_schema.columns "
+                    "WHERE table_name = 'jobs'"
+                ).fetchall()
+            )
+            self.con.execute(UPSERT_JOB, [json.dumps(list(rows.values())), json.dumps([types])])
 
     def save_run(self, manifest: dict) -> None:
         self.con.execute(
@@ -162,7 +196,7 @@ class Store:
         )
 
     def reset(self) -> None:
-        """Empty the tables built from raw files (extractions are kept: they cost money)."""
+        """Empty the tables built from raw files. Extractions stay (they are rebuilt anyway)."""
         self.con.execute("DELETE FROM jobs; DELETE FROM runs;")
 
     def counts(self) -> list[tuple]:

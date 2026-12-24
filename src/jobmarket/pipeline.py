@@ -22,7 +22,8 @@ log = logging.getLogger(__name__)
 def collect(config: Config, http: Http | None = None) -> Path:
     """Fetch every enabled source into a new run folder and return its path.
 
-    One failing source is logged in run.json and does not stop the others.
+    One failing source is logged in run.json and does not stop the others. What it returned
+    before it failed is kept. A source that a limit cut short says so in ``incomplete``.
     """
     http = http or Http(delay_s=config.request_delay_s)
     started = datetime.now(timezone.utc)
@@ -41,13 +42,17 @@ def collect(config: Config, http: Http | None = None) -> Path:
         source = source_class(http, config)
         limit = config.search.max_jobs_per_source
         log.info("collecting %s (max %d jobs)", name, limit)
+        path, error = run_dir / f"{name}.jsonl", None
         try:
-            count = write_records(run_dir / f"{name}.jsonl", islice(source.collect(), limit))
-            results[name] = {"records": count, "error": None}
-            log.info("%s: %d jobs", name, count)
+            records = source.collect()
+            written = write_records(path, islice(records, limit))
+            if written == limit and next(records, None) is not None:
+                source.incomplete = f"stopped at max_jobs_per_source ({limit}): more jobs match"
         except Exception as err:  # keep going with the other sources
             log.exception("%s failed", name)
-            results[name] = {"records": 0, "error": repr(err)}
+            error = repr(err)
+        count = sum(1 for _ in read_records(path)) if path.exists() else 0
+        results[name] = {"records": count, "error": error, "incomplete": source.incomplete}
 
     write_manifest(
         run_dir,

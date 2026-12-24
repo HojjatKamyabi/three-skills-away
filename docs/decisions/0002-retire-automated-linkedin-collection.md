@@ -1,6 +1,6 @@
 # 0002 — Retire automated LinkedIn collection
 
-- **Status:** accepted
+- **Status:** accepted; the browser extension it mentions is dropped by decision 0005
 - **Date:** 2026-10-12 (Phases 1–2)
 
 ## Context

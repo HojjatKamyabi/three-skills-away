@@ -1,15 +1,15 @@
 # jobmarket: AI and data-engineering jobs in Germany
 
-[![CI](https://github.com/HojjatKamyabi/Linkedin_Market_Analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/HojjatKamyabi/Linkedin_Market_Analysis/actions/workflows/ci.yml)
+[![CI](https://github.com/HojjatKamyabi/three-skills-away/actions/workflows/ci.yml/badge.svg)](https://github.com/HojjatKamyabi/three-skills-away/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A small, reproducible tool that collects AI, ML and data-engineering job ads in Germany
-from official and public sources, stores every run unchanged, and shows the market in a
+from public sources, stores every run unchanged, and shows the market in a
 dashboard. An optional LLM step extracts required skills and seniority.
 
-> **Status:** `3.0.0-alpha.2`, a rewrite of the earlier LinkedIn/Airflow pipeline.
-> Collection, storage and the dashboard work; better AI extraction, a browser extension and
-> an evaluation of extraction quality are next (see [Roadmap](#roadmap)).
+> **Status:** `3.0.0-alpha.3`, a rewrite of the earlier LinkedIn/Airflow pipeline.
+> Collection, storage, configurable AI extraction and the dashboard work; daily collecting, a
+> measured extraction quality and a small public website are next (see [Roadmap](#roadmap)).
 
 ## Quick start
 
@@ -17,15 +17,16 @@ You need [uv](https://docs.astral.sh/uv/getting-started/installation/) (it insta
 Python for you).
 
 ```bash
-git clone https://github.com/HojjatKamyabi/Linkedin_Market_Analysis.git
-cd Linkedin_Market_Analysis
+git clone https://github.com/HojjatKamyabi/three-skills-away.git
+cd three-skills-away
 uv sync --all-extras            # install everything from uv.lock
 
 uv run jobmarket collect        # fetch new jobs, save raw files, load the database
 uv run jobmarket app            # open the dashboard in your browser
 ```
 
-A first run takes a few minutes, because the tool waits one second between requests.
+A run takes about seven minutes, because the tool waits one to three seconds between requests. It
+says at the end if a source failed or was cut short by a limit.
 
 ## Commands
 
@@ -35,30 +36,44 @@ A first run takes a few minutes, because the tool waits one second between reque
 | `jobmarket load` | Load raw runs that are not in the database yet |
 | `jobmarket load --rebuild` | Rebuild the database from all raw runs (e.g. after a parser fix) |
 | `jobmarket stats` | Jobs per source, unique jobs, first and last seen |
-| `jobmarket extract` | Extract skills and seniority with an LLM (needs `LLM_API_KEY`, see `.env.example`) |
+| `jobmarket extract` | Extract the configured fields with an LLM; cached, so re-runs are free ([guide](docs/extraction.md)) |
+| `jobmarket extract --dry-run` | Count the LLM calls a run would make, without making them |
+| `jobmarket skills` | Most frequent skills, and which are not yet in `config/skills.yaml` |
+| `jobmarket path --role data-engineer --know python,sql` | Which three skills to learn next, and how many jobs each brings within reach ([how it works](docs/learning-path.md)) |
+| `jobmarket gold draw`, `labels`, `score` | Measure the extraction against 100 hand-labelled ads ([guide](docs/gold-set.md)) |
 | `jobmarket app` | Open the Streamlit dashboard |
 
 Add `--config path/to/file.yaml` to use other settings, and `-v` for more detail.
 
 ## Settings
 
-Everything is in [`config/config.yaml`](config/config.yaml): search keywords, the title
-keywords a job must match, posting age, limits per source, which sources are on, and the
-LLM model. Company job boards are listed in [`config/companies.yaml`](config/companies.yaml);
-add a company with its board name (`slug`) to include it.
+Everything is in [`config/config.yaml`](config/config.yaml): search keywords, the words a
+job title must match, posting age, limits per source, which sources are on, and the
+LLM provider, model and fields to extract. Company job boards are listed in
+[`config/companies.yaml`](config/companies.yaml); add a company with its board name (`slug`)
+to include it.
+
+## AI extraction
+
+`jobmarket extract` asks a language model for the fields you choose (required skills, role,
+seniority, German level, remote policy, salary, … or your own) and stores them per job.
+It works with OpenRouter, OpenAI, a local [Ollama](https://ollama.com) or any
+OpenAI-compatible server; switching is one line in the config. Every answer is cached in
+`data/llm_cache/`, so a second run costs nothing and returns the same result.
+See [docs/extraction.md](docs/extraction.md).
 
 ## Sources
 
 | Source | Access | Notes |
 | --- | --- | --- |
-| [Bundesagentur für Arbeit](https://github.com/bundesAPI/jobsuche-api) | Public API | Largest German job database; keyword search plus full ad text |
-| [Arbeitnow](https://www.arbeitnow.com/blog/job-board-api) | Public API | Feed of tech and English-language jobs; filtered locally |
-| Greenhouse, Ashby, Personio | Public company job boards | Where tech companies post first; Ashby often includes salary |
+| [Arbeitnow](https://www.arbeitnow.com/blog/job-board-api) | Public API | Feed of tech and English-language jobs; filtered locally. Free for non-commercial use, with a link back |
+| Greenhouse, Ashby, Lever, Personio | Public company job boards | 207 employers with jobs in Germany, listed in [`config/companies.yaml`](config/companies.yaml); Ashby often includes salary |
+| Bundesagentur für Arbeit | **Paused** | Largest German job database. Its terms forbid automated collection, so it is switched off until it gives permission |
 
-All of them allow automated access in their `robots.txt`. LinkedIn does not
-([decision 0002](docs/decisions/0002-retire-automated-linkedin-collection.md)); it will be
-covered through user-driven capture in the browser extension. How each source was chosen
-is in [decision 0001](docs/decisions/0001-job-sources.md).
+A source is used only if both its `robots.txt` and its terms allow it. That is why the
+Bundesagentur is paused ([decision 0004](docs/decisions/0004-pause-arbeitsagentur.md)) and
+LinkedIn is not collected ([decision 0002](docs/decisions/0002-retire-automated-linkedin-collection.md)).
+How each source was chosen is in [decision 0001](docs/decisions/0001-job-sources.md).
 
 ## Data and reproducibility
 
@@ -68,6 +83,8 @@ is in [decision 0001](docs/decisions/0001-job-sources.md).
 - **Database:** `data/jobs.duckdb` is built from the raw store and can be rebuilt at any
   time. Each job keeps `first_seen` and `last_seen`; the `jobs_unique` view counts an ad
   once when it appears on several sources.
+- **LLM cache:** `data/llm_cache/` keeps every model answer with the model that gave it, so
+  extracted fields can be rebuilt without new calls.
 - **Pinned dependencies:** `uv.lock` fixes every package version.
 - **Personal data:** recruiter details are not saved; e-mail addresses and phone numbers are
   removed from ad texts. `data/` is ignored by Git, and only aggregated results should be
@@ -87,16 +104,20 @@ uv run pytest -m live            # a few real requests per source
 uv run pre-commit install        # lint and format checks before each commit
 ```
 
+A GitHub Actions workflow collects every day into private storage; its setup is described in
+[deploy/README.md](deploy/README.md).
+
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and how to add a source.
 
 ## Roadmap
 
-1. ~~Clean foundation~~ and ~~sources and raw format~~ (this release)
-2. AI extraction v2: custom fields, any OpenAI-compatible provider, caching, skill aliases
-3. Browser extension: settings page, capture from StepStone, Indeed and LinkedIn
-4. Evaluation: about 100 hand-labelled ads, precision/recall/F1 per field and model
-5. Trends, analysis reports (Quarto, R/Python) and weekly scheduled runs
-6. v3.0.0 release with documentation and a citable DOI
+1. ~~Clean foundation~~ and ~~sources and raw format~~
+2. ~~AI extraction v2: custom fields, any OpenAI-compatible provider, caching, skill aliases~~ (this release)
+3. Daily collecting, from more companies and for all AI and data roles
+4. Must-have skills told apart from nice-to-have ones, and measured on 100 hand-labelled ads
+5. A small public website, *Three Skills Away*: which skills to learn next, and how many more
+   jobs they bring within reach ([decision 0005](docs/decisions/0005-thin-public-website.md))
+6. Later: a map by state, trends and analysis reports, and a v3.0.0 release with a citable DOI
 
 ## History
 

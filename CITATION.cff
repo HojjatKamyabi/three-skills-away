@@ -5,9 +5,9 @@ type: software
 authors:
   - family-names: Kamyabi
     given-names: Hojjat
-version: 3.0.0-alpha.2
+version: 3.0.0-alpha.3
 license: MIT
-repository-code: "https://github.com/HojjatKamyabi/Linkedin_Market_Analysis"
+repository-code: "https://github.com/HojjatKamyabi/three-skills-away"
 keywords:
   - labour market
   - job ads

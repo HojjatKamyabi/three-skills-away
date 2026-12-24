@@ -10,7 +10,7 @@ from collections.abc import Iterator
 from jobmarket.config import Company
 from jobmarket.models import Job, RawRecord
 from jobmarket.sources.base import CompanyBoardSource
-from jobmarket.text import html_to_text, is_germany, matches_title, to_date
+from jobmarket.text import html_to_text, is_germany, to_date
 
 URL = "https://boards-api.greenhouse.io/v1/boards/{slug}/jobs"
 
@@ -22,7 +22,7 @@ class Greenhouse(CompanyBoardSource):
         data = self.http.get_json(URL.format(slug=company.slug), params={"content": "true"})
         for job in data.get("jobs", []):
             location = (job.get("location") or {}).get("name")
-            if not matches_title(job.get("title", ""), self.search.title_keywords):
+            if not self.title_matches(job.get("title")):
                 continue
             if not is_germany(location):
                 continue

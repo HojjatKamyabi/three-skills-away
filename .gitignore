@@ -24,3 +24,9 @@ data/
 # Editors
 .vscode/
 .idea/
+
+# Claude / agent skill files (local only)
+CLAUDE.md
+CONTEXT.md
+docs/agents/
+.scratch/

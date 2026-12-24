@@ -1,6 +1,6 @@
 [project]
 name = "jobmarket"
-version = "3.0.0a2"
+version = "3.0.0a3"
 description = "Collect and analyse AI and data-engineering job ads in Germany."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -34,6 +34,7 @@ packages = ["src/jobmarket"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["deploy"]
 addopts = "-m 'not live'"
 markers = ["live: makes real network requests (run with `pytest -m live`)"]
 

@@ -6,6 +6,7 @@ from datetime import datetime
 import pytest
 from conftest import FakeHttp
 
+from jobmarket.cli import open_store, print_run
 from jobmarket.pipeline import collect, load
 from jobmarket.raw import read_manifest, run_dirs
 from jobmarket.store import SchemaMismatch, Store
@@ -22,11 +23,13 @@ def test_collect_writes_one_run_folder(config):
     files = sorted(p.name for p in run_dir.iterdir())
     assert files == [
         "arbeitnow.jsonl", "arbeitsagentur.jsonl", "ashby.jsonl", "greenhouse.jsonl",
-        "personio.jsonl", "run.json",
+        "lever.jsonl", "personio.jsonl", "run.json",
     ]  # fmt: skip
     manifest = read_manifest(run_dir)
     assert manifest["run_id"] == run_dir.name
-    assert manifest["sources"]["arbeitsagentur"] == {"records": 2, "error": None}
+    assert manifest["sources"]["arbeitsagentur"] == {
+        "records": 2, "error": None, "incomplete": None,
+    }  # fmt: skip
     assert manifest["config"]["search"]["max_age_days"] == 7  # settings saved with the run
 
 
@@ -37,14 +40,38 @@ def test_one_failing_source_does_not_stop_the_others(config):
     assert sources["greenhouse"]["records"] == 1
 
 
+def test_a_source_that_fails_halfway_keeps_what_it_returned(config, monkeypatch):
+    def collect_then_fail(self):
+        yield self.record("1", None, {"title": "Data Engineer"})
+        raise ConnectionError("simulated break")
+
+    monkeypatch.setattr("jobmarket.sources.arbeitnow.Arbeitnow.collect", collect_then_fail)
+    result = read_manifest(collect(config, FakeHttp()))["sources"]["arbeitnow"]
+    assert result["records"] == 1 and "simulated break" in result["error"]
+
+
+@pytest.mark.parametrize(("limit", "cut_short"), [(1, True), (2, False)])
+def test_a_source_that_reaches_the_job_limit_says_so(config, limit, cut_short, capsys):
+    search = config.search.model_copy(update={"max_jobs_per_source": limit})
+    run_dir = collect(config.model_copy(update={"search": search}), FakeHttp())
+    result = read_manifest(run_dir)["sources"]["arbeitsagentur"]  # the fixture has 2 matching ads
+    assert result["records"] == limit and result["error"] is None
+    assert (result["incomplete"] is not None) is cut_short
+
+    print_run(read_manifest(run_dir))
+    assert (f"INCOMPLETE: stopped at max_jobs_per_source ({limit})" in capsys.readouterr().out) is (
+        cut_short
+    )
+
+
 def test_load_is_idempotent_and_tracks_first_and_last_seen(config):
     first = collect(config, FakeHttp())
     second = collect(config, FakeHttp())
     with Store(config.storage.database) as store:
-        assert load(store, config.storage.raw_dir) == {first.name: 6, second.name: 6}
+        assert load(store, config.storage.raw_dir) == {first.name: 7, second.name: 7}
         assert load(store, config.storage.raw_dir) == {}  # nothing new: no duplicates
         rows = job_rows(store)
-        assert len(rows) == 6
+        assert len(rows) == 7
         assert all(r[3] == first.name and r[4] == second.name for r in rows)
         assert all(r[1] <= r[2] for r in rows)
         before = rows
@@ -81,14 +108,19 @@ def test_same_job_on_two_sources_counts_once(config):
         postings = store.con.execute(
             "SELECT n_postings FROM jobs_unique WHERE dedupe_key LIKE '%celonis%'"
         ).fetchone()[0]
-    assert (total, unique, postings) == (7, 6, 2)
+    assert (total, unique, postings) == (8, 7, 2)
 
 
-def test_old_database_schema_asks_for_rebuild(config):
+def test_old_database_is_rebuilt_from_raw_files(config):
+    collect(config, FakeHttp())
     with Store(config.storage.database) as store:
+        load(store, config.storage.raw_dir)
         store.con.execute("UPDATE meta SET value = '0' WHERE key = 'schema_version'")
     with pytest.raises(SchemaMismatch, match="rebuild"):
         Store(config.storage.database)
+
+    with open_store(config) as store:  # what every command uses: rebuilds automatically
+        assert store.con.execute("SELECT count(*) FROM jobs").fetchone()[0] == 7
 
 
 def test_run_folders_are_listed_oldest_first(config, tmp_path):

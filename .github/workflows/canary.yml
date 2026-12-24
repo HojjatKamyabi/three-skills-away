@@ -1,0 +1,29 @@
+# Once a week, check that every source still answers in the format our parsers expect.
+# If a check fails, an issue is opened so the broken source gets fixed.
+name: Canary
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+  workflow_dispatch: # also runnable by hand from the Actions tab
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  live-sources:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked
+      - run: uv run pytest -m live -v
+      - name: Open an issue if a source broke
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Canary: a live source check failed ($(date -u +%Y-%m-%d))" \
+            --body "See the run log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

@@ -10,6 +10,7 @@ data/raw/20261012T153000Z/        run id = start time in UTC
 ├── arbeitnow.jsonl
 ├── greenhouse.jsonl
 ├── ashby.jsonl
+├── lever.jsonl
 └── personio.jsonl
 ```
 
@@ -21,7 +22,7 @@ data/raw/20261012T153000Z/        run id = start time in UTC
 | `started_at`, `finished_at` | ISO 8601 timestamps, UTC |
 | `version` | `jobmarket` version that made the run |
 | `config` | The complete settings used, as loaded from `config/config.yaml` |
-| `sources` | Per source: `records` written and `error` (`null` if it worked) |
+| `sources` | Per source: `records` written, `error` (`null` if it worked) and `incomplete`: why the source was not read to the end, for example a limit or company boards that did not answer (`null` if it was). Runs before 2026-12-22 have no `incomplete` |
 
 ## `<source>.jsonl`
 
@@ -40,12 +41,13 @@ Changes made to `payload` before saving:
 - **Arbeitsagentur:** `{"search": <search result>, "detail": <job details or null>}`.
 - **Greenhouse:** the `metadata` field is dropped: it holds internal data such as the
   recruiter's name and e-mail. A `company` field is added from `companies.yaml`.
-- **Ashby:** a `company` field is added from `companies.yaml`.
+- **Ashby, Lever:** a `company` field is added from `companies.yaml`.
 - **Personio:** `{"xml": "<position>…</position>", "company": …}`. The feed is XML, so each
-  position is kept as XML text.
+  position is kept as XML text: the English one, or the German one if the ad has no English
+  text.
 
-Only jobs that match `title_keywords` (and, for feeds without a location filter, look
-German) are written. The filters are part of the saved `config`.
+Only jobs whose title matches (`title_keywords`, or `title_topics` together with
+`title_roles`) and, for feeds without a location filter, that look German are written. The filters are part of the saved `config`.
 
 ## From raw to the database
 

@@ -1,22 +1,222 @@
 # Companies whose public job boards are read directly.
-# ats:  greenhouse | ashby | personio
+# ats:  greenhouse | ashby | lever | personio
 # slug: the company's id in the board URL, for example
 #   greenhouse  https://job-boards.greenhouse.io/<slug>
 #   ashby       https://jobs.ashbyhq.com/<slug>
+#   lever       https://jobs.lever.co/<slug> or https://jobs.eu.lever.co/<slug>
 #   personio    https://<slug>.jobs.personio.de
-# Every board below answered on 2026-10-08. A board that disappears is skipped with a warning.
+# Every board below answered on 2026-12-22 and had at least one job in Germany that day.
+# Left out: recruiters, crowd work, and second boards of the same company.
+# A board that disappears is skipped with a warning.
 
 companies:
+  - { name: Agile Robots, ats: greenhouse, slug: agilerobotsse }
+  - { name: Anthropic, ats: greenhouse, slug: anthropic }
+  - { name: AUTO1 Group, ats: greenhouse, slug: auto1group }
+  - { name: AutoScout24, ats: greenhouse, slug: autoscout24 }
+  - { name: Bluefish AI, ats: greenhouse, slug: bluefishai }
+  - { name: Capco, ats: greenhouse, slug: capco }
+  - { name: Capgemini, ats: greenhouse, slug: capgeminideutschlandgmbh }
+  - { name: CarOnSale, ats: greenhouse, slug: caronsale }
   - { name: Celonis, ats: greenhouse, slug: celonis }
-  - { name: Helsing, ats: greenhouse, slug: helsing }
-  - { name: GetYourGuide, ats: greenhouse, slug: getyourguide }
-  - { name: N26, ats: greenhouse, slug: n26 }
+  - { name: commercetools, ats: greenhouse, slug: commercetools }
+  - { name: constellr, ats: greenhouse, slug: constellrgmbh }
+  - { name: Contentful, ats: greenhouse, slug: contentful }
+  - { name: Cresta, ats: greenhouse, slug: cresta }
+  - { name: Databricks, ats: greenhouse, slug: databricks }
+  - { name: DEPT, ats: greenhouse, slug: dept }
+  - { name: Fivetran, ats: greenhouse, slug: fivetran }
+  - { name: Flaconi, ats: greenhouse, slug: flaconi }
+  - { name: Flatiron Health, ats: greenhouse, slug: flatironhealth }
   - { name: Flix, ats: greenhouse, slug: flix }
+  - { name: Formlabs, ats: greenhouse, slug: formlabs }
+  - { name: GitLab, ats: greenhouse, slug: gitlab }
+  - { name: Grafana Labs, ats: greenhouse, slug: grafanalabs }
   - { name: HelloFresh, ats: greenhouse, slug: hellofresh }
+  - { name: Helsing, ats: greenhouse, slug: helsing }
+  - { name: Intercom, ats: greenhouse, slug: intercom }
+  - { name: IONOS, ats: greenhouse, slug: ionos2 }
+  - { name: Isar Aerospace, ats: greenhouse, slug: isaraerospace }
+  - { name: KONUX, ats: greenhouse, slug: konux }
+  - { name: LawZero, ats: greenhouse, slug: lawzero }
+  - { name: LeasingMarkt.de, ats: greenhouse, slug: leasingmarkt }
+  - { name: Marvel Fusion, ats: greenhouse, slug: marvelfusion }
+  - { name: MongoDB, ats: greenhouse, slug: mongodb }
+  - { name: Mozilla, ats: greenhouse, slug: mozilla }
+  - { name: N26, ats: greenhouse, slug: n26 }
+  - { name: NavVis, ats: greenhouse, slug: navvis }
+  - { name: Nebius, ats: greenhouse, slug: nebius }
+  - { name: Orcrist Technologies, ats: greenhouse, slug: orcristtechnologies }
+  - { name: Planet Labs, ats: greenhouse, slug: planetlabs }
+  - { name: proALPHA, ats: greenhouse, slug: proalphagroup }
+  - { name: Raisin, ats: greenhouse, slug: raisin }
+  - { name: Scout24, ats: greenhouse, slug: scout24 }
+  - { name: Smartly, ats: greenhouse, slug: smartlyio }
+  - { name: smava, ats: greenhouse, slug: smavagmbh }
+  - { name: Solaris, ats: greenhouse, slug: solarisbank }
+  - { name: SoundCloud, ats: greenhouse, slug: soundcloud71 }
+  - { name: Staffbase, ats: greenhouse, slug: staffbase }
+  - { name: Stripe, ats: greenhouse, slug: stripe }
   - { name: SumUp, ats: greenhouse, slug: sumup }
-  - { name: DeepL, ats: ashby, slug: deepl }
-  - { name: n8n, ats: ashby, slug: n8n }
-  - { name: Langdock, ats: ashby, slug: langdock }
-  - { name: Tacto, ats: ashby, slug: tacto }
+  - { name: Superchat, ats: greenhouse, slug: superchat }
+  - { name: Tenstorrent, ats: greenhouse, slug: tenstorrent }
+  - { name: The Quality Group, ats: greenhouse, slug: thequalitygroupgmbh2 }
+  - { name: think-cell, ats: greenhouse, slug: think-cell }
+  - { name: Trade Republic, ats: greenhouse, slug: traderepublicbank }
+  - { name: trivago, ats: greenhouse, slug: trivago }
+  - { name: Vinted, ats: greenhouse, slug: vinteden }
+  - { name: Wolt, ats: greenhouse, slug: wolt }
+  - { name: Wooga, ats: greenhouse, slug: wooga }
+  - { name: WPP Media, ats: greenhouse, slug: wppmedia }
+  - { name: Zeta Global, ats: greenhouse, slug: zetaglobal }
+
+  - { name: adjoe, ats: ashby, slug: adjoe }
+  - { name: Almedia, ats: ashby, slug: Almedia }
+  - { name: Almetra, ats: ashby, slug: almetra }
+  - { name: Axelera AI, ats: ashby, slug: Axelera }
+  - { name: Babbel, ats: ashby, slug: babbel }
+  - { name: BEO Energy, ats: ashby, slug: beo-energy }
+  - { name: Black Forest Labs, ats: ashby, slug: black-forest-labs }
+  - { name: Bliro, ats: ashby, slug: bliro }
+  - { name: BLP Digital, ats: ashby, slug: Blp-Digital }
+  - { name: Buena, ats: ashby, slug: buena }
+  - { name: Cohere, ats: ashby, slug: cohere }
+  - { name: Cortea, ats: ashby, slug: cortea }
+  - { name: Cosuno, ats: ashby, slug: cosuno }
+  - { name: CuspAI, ats: ashby, slug: cuspai }
+  - { name: DataGuard, ats: ashby, slug: dataguard }
+  - { name: DeepL, ats: ashby, slug: Deepl }
+  - { name: Doctolib, ats: ashby, slug: doctolib }
+  - { name: EGYM, ats: ashby, slug: egym }
+  - { name: EngFlow, ats: ashby, slug: engflow }
   - { name: Enpal, ats: ashby, slug: enpal }
+  - { name: Eye Security, ats: ashby, slug: Eye-Security }
+  - { name: Focused Energy, ats: ashby, slug: Focused }
+  - { name: GetYourGuide, ats: ashby, slug: GetYourGuide }
+  - { name: Hawk, ats: ashby, slug: Hawk }
+  - { name: Holidu, ats: ashby, slug: holidu }
+  - { name: Integral, ats: ashby, slug: integral-de }
+  - { name: KAYAK, ats: ashby, slug: KAYAK }
+  - { name: Keyrock, ats: ashby, slug: Keyrock }
+  - { name: Knowunity, ats: ashby, slug: knowunity }
+  - { name: Kuro, ats: ashby, slug: kuro }
+  - { name: Langdock, ats: ashby, slug: langdock }
+  - { name: LIQID, ats: ashby, slug: liqid-lig }
+  - { name: Melotech, ats: ashby, slug: melotech }
+  - { name: Mimica, ats: ashby, slug: Mimica }
+  - { name: Mistral AI, ats: ashby, slug: mistral.ai }
+  - { name: Moss, ats: ashby, slug: moss }
+  - { name: n8n, ats: ashby, slug: n8n }
+  - { name: OpenAI, ats: ashby, slug: openai }
+  - { name: Ostrom, ats: ashby, slug: ostrom }
+  - { name: Parloa, ats: ashby, slug: parloa }
+  - { name: Payrails, ats: ashby, slug: payrails }
+  - { name: Peec AI, ats: ashby, slug: Peec }
+  - { name: Pennylane, ats: ashby, slug: pennylane }
+  - { name: plancraft, ats: ashby, slug: plancraft }
+  - { name: PPLWISE, ats: ashby, slug: Pplwise }
+  - { name: Prior Labs, ats: ashby, slug: Prior-Labs }
+  - { name: QuantumDiamonds, ats: ashby, slug: quantumdiamonds }
+  - { name: REMATIQ, ats: ashby, slug: rematiq-gmbh }
+  - { name: Reonic, ats: ashby, slug: Reonic }
+  - { name: Resonance, ats: ashby, slug: Resonance }
+  - { name: sensmore, ats: ashby, slug: Sensmore }
+  - { name: Sereact, ats: ashby, slug: sereact }
+  - { name: Snowflake, ats: ashby, slug: snowflake }
+  - { name: SoSafe, ats: ashby, slug: Sosafe }
+  - { name: StackFuel, ats: ashby, slug: stackfuel }
+  - { name: Statista, ats: ashby, slug: statista }
+  - { name: Sunday Natural, ats: ashby, slug: sunday-natural }
+  - { name: Superhuman, ats: ashby, slug: superhuman platform inc }
+  - { name: Tacto, ats: ashby, slug: tacto }
+  - { name: Taktile, ats: ashby, slug: Taktile }
+  - { name: Taxfix, ats: ashby, slug: taxfix.com }
+  - { name: Tools for Humanity, ats: ashby, slug: Tools for Humanity }
+  - { name: Upvest, ats: ashby, slug: upvest }
+  - { name: Vesoma, ats: ashby, slug: vesoma }
+  - { name: voize, ats: ashby, slug: Voize }
+  - { name: voyfai, ats: ashby, slug: voyfai }
+  - { name: VREY, ats: ashby, slug: vrey }
+  - { name: Wayve, ats: ashby, slug: wayve }
+
+  - { name: Agicap, ats: lever, slug: agicap }
+  - { name: Emma, ats: lever, slug: emma-sleep }
+  - { name: FINN, ats: lever, slug: finn }
+  - { name: Kpler, ats: lever, slug: kpler }
+  - { name: Lovehoney Group, ats: lever, slug: lovehoneygroup }
+  - { name: Mendix, ats: lever, slug: mendix }
+  - { name: Netlight, ats: lever, slug: netlight }
+  - { name: Octopus Energy, ats: lever, slug: octoenergy }
+  - { name: Sonar, ats: lever, slug: sonarsource }
+  - { name: TradeLink, ats: lever, slug: tradelink }
+  - { name: Veeva, ats: lever, slug: veeva }
+  - { name: Vestiaire Collective, ats: lever, slug: vestiairecollective }
+  - { name: Westernacher, ats: lever, slug: westernacher }
+
+  - { name: "1KOMMA5°", ats: personio, slug: "1komma5grad" }
+  - { name: "360T", ats: personio, slug: "360t" }
+  - { name: acto, ats: personio, slug: acto }
+  - { name: Alexander Thamm, ats: personio, slug: alexander-thamm-gmbh }
+  - { name: areto, ats: personio, slug: areto }
+  - { name: Autonomous Teaming, ats: personio, slug: autonomous-teaming }
+  - { name: base camp management consulting, ats: personio, slug: basecamp }
+  - { name: BIT Capital, ats: personio, slug: bitcap }
+  - { name: blueforte, ats: personio, slug: blueforte }
+  - { name: Bridgemaker, ats: personio, slug: bridgemaker-gmbh }
+  - { name: capmo, ats: personio, slug: capmo }
+  - { name: Carbmee, ats: personio, slug: carbmee }
+  - { name: Caspar Health, ats: personio, slug: goreha }
+  - { name: Chrono24, ats: personio, slug: chrono24 }
+  - { name: Cloover, ats: personio, slug: cloover }
+  - { name: "CodeCamp:N", ats: personio, slug: codecampn }
+  - { name: codecentric, ats: personio, slug: codecentric }
+  - { name: Consileon, ats: personio, slug: consileon }
+  - { name: Dataciders, ats: personio, slug: dataciders }
+  - { name: denkwerk, ats: personio, slug: denkwerk-gmbh }
+  - { name: dida, ats: personio, slug: dida }
+  - { name: Digital Charging Solutions, ats: personio, slug: digitalchargingsolutions-gmbh }
+  - { name: DYMATRIX, ats: personio, slug: dymatrix }
+  - { name: EberleinKunz, ats: personio, slug: eberleinkunz }
+  - { name: empit, ats: personio, slug: empit }
+  - { name: FactFinder, ats: personio, slug: fact-finder }
+  - { name: FINNOFLEET, ats: personio, slug: finnofleet }
+  - { name: gematik, ats: personio, slug: gematik }
+  - { name: getpress, ats: personio, slug: getpress-gmbh }
+  - { name: Global CT, ats: personio, slug: globalct }
+  - { name: Governikus, ats: personio, slug: governikus }
+  - { name: "h&z", ats: personio, slug: huz }
+  - { name: inovisco, ats: personio, slug: inovisco }
+  - { name: Integration Factory, ats: personio, slug: integration-factory }
+  - { name: its Gruppe, ats: personio, slug: its-gruppe }
+  - { name: justexperts, ats: personio, slug: justexperts }
+  - { name: karriere tutor, ats: personio, slug: karrieretutor-de }
+  - { name: "Kramer & Crew", ats: personio, slug: kramer-crew-gmbh-co-kg }
+  - { name: Magazino, ats: personio, slug: magazino }
+  - { name: Merantix, ats: personio, slug: merantix }
+  - { name: Mercanis, ats: personio, slug: mercanis }
+  - { name: meteocontrol Energy, ats: personio, slug: meteocontrol }
+  - { name: metergrid, ats: personio, slug: metergrid }
+  - { name: mid, ats: personio, slug: mid-gmbh }
+  - { name: MILES Mobility, ats: personio, slug: miles-mobility }
+  - { name: MONTANA, ats: personio, slug: montana }
+  - { name: NeXtWind, ats: personio, slug: nextwind }
+  - { name: OMMAX, ats: personio, slug: ommax }
+  - { name: ottonova, ats: personio, slug: ottonova }
+  - { name: PAIR Finance, ats: personio, slug: pair }
   - { name: Personio, ats: personio, slug: personio }
+  - { name: prenode, ats: personio, slug: prenode }
+  - { name: Rausgegangen, ats: personio, slug: rausgegangen }
+  - { name: Reflex Aerospace, ats: personio, slug: reflex-aerospace-gmbh }
+  - { name: Scalefree, ats: personio, slug: scalefree }
+  - { name: Solactive, ats: personio, slug: solactive }
+  - { name: SPREAD, ats: personio, slug: spread-gmbh }
+  - { name: statworx, ats: personio, slug: statworx }
+  - { name: Studyflix, ats: personio, slug: studyflix-gmbh }
+  - { name: Super AI, ats: personio, slug: super-ai }
+  - { name: The Pioneer, ats: personio, slug: media-pioneer-publishing-ag }
+  - { name: thermondo, ats: personio, slug: thermondo }
+  - { name: Thinkport, ats: personio, slug: thinkport-gmbh }
+  - { name: Westwing, ats: personio, slug: westwing }
+  - { name: Workist, ats: personio, slug: workist-gmbh }
+  - { name: XITASO, ats: personio, slug: xitaso }
+  - { name: zollsoft, ats: personio, slug: zollsoft }

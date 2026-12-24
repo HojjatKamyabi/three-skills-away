@@ -1,0 +1,85 @@
+# Canonical skill names and other spellings that mean the same thing.
+# Matching ignores upper/lower case, spaces and punctuation except + and #,
+# so "Py Spark", "py-spark" and "PySpark" all match the alias "pyspark".
+# Skills that are not listed here are kept as the model wrote them.
+# A skill the ad does not contain in any of its spellings is dropped, so German spellings
+# belong here too. broad: true marks a whole field rather than something to learn next.
+# `uv run jobmarket skills` shows the most frequent unlisted skills, to add next.
+
+skills:
+  # Languages
+  - { name: Python, category: language, aliases: [python3, python 3, python programming] }
+  - { name: SQL, category: language, aliases: [sql queries, ansi sql, t-sql, tsql] }
+  - { name: Java, category: language }
+  - { name: Scala, category: language }
+  - { name: R, category: language, aliases: [r programming, rstats] }
+  - { name: Go, category: language, aliases: [golang] }
+  - { name: Rust, category: language }
+  - { name: C++, category: language, aliases: [cpp] }
+  - { name: TypeScript, category: language, aliases: [ts] }
+  - { name: JavaScript, category: language, aliases: [js] }
+  - { name: Bash, category: language, aliases: [shell, shell scripting] }
+
+  # Data processing and orchestration
+  - { name: Spark, category: processing, aliases: [apache spark, pyspark, spark sql] }
+  - { name: Kafka, category: processing, aliases: [apache kafka, confluent kafka] }
+  - { name: Flink, category: processing, aliases: [apache flink] }
+  - { name: Airflow, category: orchestration, aliases: [apache airflow] }
+  - { name: Dagster, category: orchestration }
+  - { name: Prefect, category: orchestration }
+  - { name: dbt, category: transformation, aliases: [data build tool, dbt core, dbt cloud] }
+  - { name: Pandas, category: processing }
+  - { name: Polars, category: processing }
+
+  # Storage and warehouses
+  - { name: PostgreSQL, category: database, aliases: [postgres, postgre sql] }
+  - { name: MySQL, category: database }
+  - { name: MongoDB, category: database, aliases: [mongo] }
+  - { name: Elasticsearch, category: database, aliases: [elastic search, opensearch] }
+  - { name: DuckDB, category: database }
+  - { name: Snowflake, category: warehouse }
+  - { name: BigQuery, category: warehouse, aliases: [google bigquery, gcp bigquery] }
+  - { name: Redshift, category: warehouse, aliases: [amazon redshift, aws redshift] }
+  - { name: Databricks, category: platform }
+  - { name: Delta Lake, category: storage, aliases: [delta] }
+  - { name: Apache Iceberg, category: storage, aliases: [iceberg] }
+  - { name: Hadoop, category: processing, aliases: [hdfs, apache hadoop] }
+  - { name: Vector databases, category: database, aliases: [vektordatenbank, vektordatenbanken, vector database, vector db, vector stores, pinecone, weaviate, qdrant, pgvector, milvus, chroma, chromadb] }
+
+  # Cloud and infrastructure
+  - { name: AWS, category: cloud, aliases: [amazon web services] }
+  - { name: Azure, category: cloud, aliases: [microsoft azure] }
+  - { name: GCP, category: cloud, aliases: [google cloud, google cloud platform] }
+  - { name: Docker, category: infrastructure, aliases: [containers, containerization, containerisierung] }
+  - { name: Kubernetes, category: infrastructure, aliases: [k8s] }
+  - { name: Terraform, category: infrastructure }
+  - { name: CI/CD, category: infrastructure, aliases: [ci cd, continuous integration, github actions, gitlab ci, jenkins] }
+  - { name: Git, category: infrastructure, aliases: [github, gitlab, version control, versionskontrolle, versionsverwaltung] }
+  - { name: Linux, category: infrastructure, aliases: [unix] }
+
+  # Machine learning and AI
+  - { name: PyTorch, category: ml, aliases: [torch] }
+  - { name: TensorFlow, category: ml, aliases: [tensor flow, keras] }
+  - { name: scikit-learn, category: ml, aliases: [sklearn, scikit learn] }
+  - { name: Hugging Face, category: ml, aliases: [huggingface, hugging face transformers, transformers] }
+  - { name: MLflow, category: mlops, aliases: [ml flow] }
+  - { name: Kubeflow, category: mlops }
+  - { name: SageMaker, category: mlops, aliases: [aws sagemaker, amazon sagemaker] }
+  - { name: Vertex AI, category: mlops, aliases: [google vertex ai, gcp vertex ai] }
+  - { name: LLMs, category: ai, broad: true, aliases: [llm, large language models, large language model, generative ai, genai, gen ai, generative ki, generativer ki, sprachmodelle, sprachmodellen] }
+  - { name: LangChain, category: ai, aliases: [lang chain, langgraph] }
+  - { name: LlamaIndex, category: ai, aliases: [llama index] }
+  - { name: RAG, category: ai, aliases: [retrieval augmented generation, retrieval-augmented generation] }
+  - { name: OpenAI API, category: ai, aliases: [openai, gpt, chatgpt api] }
+  - { name: NLP, category: ai, broad: true, aliases: [natural language processing, sprachverarbeitung] }
+  - { name: Computer vision, category: ai, broad: true, aliases: [cv, image processing, bildverarbeitung] }
+  - { name: Machine learning, category: ai, broad: true, aliases: [ml, maschinelles lernen, maschinellem lernen, maschinellen lernens] }
+  - { name: Deep learning, category: ai, broad: true, aliases: [dl, neural networks, neuronale netze, neuronalen netzen] }
+
+  # BI and APIs
+  - { name: Power BI, category: bi, aliases: [powerbi, microsoft power bi] }
+  - { name: Tableau, category: bi }
+  - { name: Looker, category: bi, aliases: [looker studio] }
+  - { name: Excel, category: bi, aliases: [microsoft excel, ms excel] }
+  - { name: FastAPI, category: api, aliases: [fast api] }
+  - { name: REST APIs, category: api, aliases: [rest, rest api, restful apis, restful api] }

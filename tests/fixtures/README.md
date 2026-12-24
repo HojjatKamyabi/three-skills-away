@@ -1,6 +1,7 @@
 # Test fixtures
 
-Small, trimmed copies of real responses captured on 2026-10-12, used by the offline tests.
+Small, trimmed copies of real responses captured on 2026-10-12 (Lever:
+2026-12-22), used by the offline tests.
 
 - Structure (field names, nesting, value types) is kept exactly as the sources return it.
 - Ad texts are replaced by short invented text, so no copyrighted ad text is stored here.

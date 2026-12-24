@@ -35,6 +35,13 @@ Thanks for helping. This page is the whole workflow; it is short on purpose.
 4. Check the site's `robots.txt` and terms, and record the source in
    `docs/decisions/0001-job-sources.md`.
 
+## Add an extraction field
+
+Most new fields need no code: add them under `llm.custom_fields` in `config/config.yaml`
+(see [docs/extraction.md](docs/extraction.md)). To add a field to the built-in library for
+everyone, add a `FieldSpec` to `LIBRARY` in `src/jobmarket/fields.py` and a row to the
+field table in `docs/extraction.md`.
+
 ## Tests
 
 - `uv run pytest` runs the offline tests (no network, a few seconds).

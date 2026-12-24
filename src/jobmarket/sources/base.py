@@ -18,6 +18,7 @@ from typing import Any, ClassVar
 from jobmarket.config import Company, Config, load_companies
 from jobmarket.http import Http
 from jobmarket.models import Job, RawRecord
+from jobmarket.text import matches_title
 
 log = logging.getLogger(__name__)
 
@@ -29,6 +30,8 @@ class Source(ABC):
         self.http = http
         self.config = config
         self.search = config.search
+        # Why the source stopped before it had read everything; None if it read it all.
+        self.incomplete: str | None = None
 
     @abstractmethod
     def collect(self) -> Iterator[RawRecord]:
@@ -38,6 +41,13 @@ class Source(ABC):
     @abstractmethod
     def parse(record: RawRecord) -> Job:
         """Turn one raw record into a Job (no network)."""
+
+    def title_matches(self, title: str | None) -> bool:
+        """True if the title has a keyword, or a topic and a role anywhere in it."""
+        search = self.search
+        return matches_title(title, search.title_keywords) or (
+            matches_title(title, search.title_topics) and matches_title(title, search.title_roles)
+        )
 
     def record(self, source_id: str, url: str | None, payload: dict[str, Any]) -> RawRecord:
         return RawRecord(
@@ -56,13 +66,20 @@ class CompanyBoardSource(Source):
         return [c for c in load_companies(self.config.companies_file) if c.ats == self.name]
 
     def collect(self) -> Iterator[RawRecord]:
-        for company in self.companies():
+        companies = self.companies()
+        failed: list[str] = []
+        for company in companies:
             try:
                 yield from self.collect_company(company)
             except Exception as err:
                 # A renamed, closed or broken board must not stop the other companies.
                 log.warning(
                     "%s: skipping %s (%s: %s)", self.name, company.slug, type(err).__name__, err
+                )
+                failed.append(f"{company.slug} ({type(err).__name__})")
+                self.incomplete = (
+                    f"{len(failed)} of {len(companies)} boards could not be read: "
+                    + ", ".join(failed)
                 )
 
     @abstractmethod

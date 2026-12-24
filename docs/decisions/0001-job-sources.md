@@ -1,6 +1,7 @@
 # 0001 — Job sources for AI and data-engineering jobs in Germany
 
-- **Status:** accepted
+- **Status:** accepted; the Bundesagentur für Arbeit is paused by decision 0004, and the browser
+  extension is dropped by decision 0005
 - **Date:** 2026-10-08 (Phase 0)
 
 ## Context

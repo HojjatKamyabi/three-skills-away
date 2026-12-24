@@ -13,8 +13,8 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 
-# Bump this when the database tables change; the store then asks for a rebuild from raw files.
-SCHEMA_VERSION = 1
+# Bump this when the database tables change; the CLI then rebuilds the database from raw files.
+SCHEMA_VERSION = 3
 
 
 class RawRecord(BaseModel):

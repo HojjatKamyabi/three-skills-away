@@ -53,7 +53,7 @@ def normalise_words(value: str | None) -> str:
     return f" {' '.join(words)} "
 
 
-def matches_title(title: str, keywords: list[str]) -> bool:
+def matches_title(title: str | None, keywords: list[str]) -> bool:
     """True if any keyword appears in the title as whole words ('ai' does not match 'maintain')."""
     padded = normalise_words(title)
     return any(normalise_words(keyword) in padded for keyword in keywords)
@@ -83,12 +83,16 @@ _GENDER_TAG = re.compile(
 _LEGAL_FORM = re.compile(r"\b(gmbh|ag|se|kg|co|mbh|ug|inc|ltd|llc|e\s?v)\b")
 
 
+def company_key(company: str | None) -> str:
+    """The company's name without its legal form: "Example GmbH" and "example" are one."""
+    return " ".join(_LEGAL_FORM.sub(" ", normalise_words(company)).split())
+
+
 def dedupe_key(title: str, company: str | None, location: str | None) -> str:
     """Same title + company + first city => same job, even when posted on several sources."""
     clean_title = normalise_words(_GENDER_TAG.sub(" ", title))
-    clean_company = _LEGAL_FORM.sub(" ", normalise_words(company))
-    city = (location or "").split(",")[0]
-    return "|".join(" ".join(part.split()) for part in (clean_title, clean_company, city.lower()))
+    city = (location or "").split(",")[0].lower()
+    return "|".join((" ".join(clean_title.split()), company_key(company), " ".join(city.split())))
 
 
 # --- Dates -----------------------------------------------------------------------------------
