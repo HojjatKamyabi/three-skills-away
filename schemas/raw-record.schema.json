@@ -1,0 +1,43 @@
+{
+  "description": "One item as returned by a source (JSON payload; XML sources keep their XML as text).",
+  "properties": {
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "source_id": {
+      "title": "Source Id",
+      "type": "string"
+    },
+    "fetched_at": {
+      "format": "date-time",
+      "title": "Fetched At",
+      "type": "string"
+    },
+    "url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Url"
+    },
+    "payload": {
+      "additionalProperties": true,
+      "title": "Payload",
+      "type": "object"
+    }
+  },
+  "required": [
+    "source",
+    "source_id",
+    "fetched_at",
+    "payload"
+  ],
+  "title": "RawRecord",
+  "type": "object"
+}

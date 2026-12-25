@@ -1,0 +1,63 @@
+{
+  "apiVersion": "1",
+  "jobs": [
+    {
+      "id": "28753bed-8898-4721-b457-5c25e641c5f8",
+      "title": "AI Engineer - m/f/d",
+      "department": "Engineering",
+      "team": "AI",
+      "employmentType": "FullTime",
+      "location": "Berlin",
+      "secondaryLocations": [],
+      "publishedAt": "2026-05-08T05:30:56.886+00:00",
+      "isListed": true,
+      "isRemote": null,
+      "workplaceType": null,
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/langdock/28753bed-8898-4721-b457-5c25e641c5f8",
+      "applyUrl": "https://jobs.ashbyhq.com/langdock/28753bed-8898-4721-b457-5c25e641c5f8/application",
+      "descriptionHtml": "<p>Build LLM agents.</p>",
+      "descriptionPlain": "Build LLM agents.",
+      "compensation": {
+        "compensationTierSummary": "€77K – €90K • Offers Equity",
+        "scrapeableCompensationSalarySummary": "€77K - €90K",
+        "summaryComponents": [
+          {
+            "compensationType": "EquityPercentage",
+            "interval": "NONE",
+            "currencyCode": null,
+            "minValue": null,
+            "maxValue": null
+          },
+          {
+            "compensationType": "Salary",
+            "interval": "1 YEAR",
+            "currencyCode": "EUR",
+            "minValue": 77000,
+            "maxValue": 90000
+          }
+        ]
+      }
+    },
+    {
+      "id": "0c9fcbe6-086f-43e3-adfe-2428184b01b8",
+      "title": "Partnership Manager - m/f/d",
+      "employmentType": "FullTime",
+      "location": "Berlin",
+      "secondaryLocations": [],
+      "publishedAt": "2026-05-08T07:28:02.175+00:00",
+      "isListed": true,
+      "address": {
+        "postalAddress": {
+          "addressCountry": "Germany"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/langdock/0c9fcbe6-086f-43e3-adfe-2428184b01b8",
+      "descriptionPlain": "Partnerships."
+    }
+  ]
+}

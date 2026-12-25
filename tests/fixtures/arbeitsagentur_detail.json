@@ -1,0 +1,25 @@
+{
+  "stellenangebotsart": "ARBEIT",
+  "stellenangebotsTitel": "Data Engineer (m/w/d) Geodatenmanagement",
+  "stellenangebotsBeschreibung": "**Ihre Aufgaben**\n- Aufbau von Datenpipelines mit Python, SQL und Airflow\n- Betrieb von Spark-Jobs in AWS\n\n**Kontakt**\nFragen an Jane Doe, jane.doe@example.com oder +49 30 1234567. Gehalt: 54.000 - 75.000 EUR.",
+  "arbeitszeitVollzeit": true,
+  "verguetungsangabe": "JAHRESGEHALT",
+  "artDerVerguetung": "GEHALTSSPANNE",
+  "gehaltsspanneVon": 54000,
+  "gehaltsspanneBis": 75000,
+  "stellenlokationen": [
+    {
+      "adresse": {
+        "plz": "10117",
+        "ort": "Berlin",
+        "region": "BERLIN",
+        "land": "DEUTSCHLAND"
+      },
+      "breite": 52.520904,
+      "laenge": 13.388769
+    }
+  ],
+  "datumErsteVeroeffentlichung": "2026-09-10",
+  "firma": "aconium GmbH",
+  "referenznummer": "10001-1003688345-S"
+}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "jobmarket: AI and data-engineering job ads in Germany"
+type: software
+authors:
+  - family-names: Kamyabi
+    given-names: Hojjat
+version: 3.0.0-alpha.3
+license: MIT
+repository-code: "https://github.com/HojjatKamyabi/three-skills-away"
+keywords:
+  - labour market
+  - job ads
+  - skills
+  - data engineering
+  - LLM

@@ -1,0 +1,41 @@
+<View>
+  <!-- The labelling screen for Label Studio (docs/gold-set.md). `jobmarket gold draw` puts the
+       skill list in and writes the finished screen to data/gold/labelling.xml. -->
+  <View style="display: flex; gap: 24px; align-items: flex-start">
+    <View style="flex: 1 1 58%; max-height: 82vh; overflow-y: auto">
+      <Text name="ad" value="$text" selectionEnabled="false"/>
+    </View>
+    <View style="flex: 1 1 42%; max-height: 82vh; overflow-y: auto">
+      <Header value="Must-have skills" size="4"/>
+      <Taxonomy name="must_have" toName="ad" pathSeparator=" &gt; " minWidth="340px" placeholder="Pick: each skill is required on its own">
+        <!-- skills -->
+      </Taxonomy>
+      <TextArea name="must_have_typed" toName="ad" rows="1" editable="true" placeholder="Type one requirement, then Enter. Alternatives with commas: AWS, Azure, GCP"/>
+      <Header value="Nice-to-have skills" size="4"/>
+      <Taxonomy name="nice_to_have" toName="ad" pathSeparator=" &gt; " minWidth="340px" placeholder="Pick the skills the ad only welcomes">
+        <!-- skills -->
+      </Taxonomy>
+      <TextArea name="nice_to_have_typed" toName="ad" rows="1" editable="true" placeholder="Or type them, then Enter"/>
+      <Header value="Target role" size="4"/>
+      <Choices name="role" toName="ad" choice="single-radio" showInline="true" required="true" requiredMessage="Choose a target role">
+        <Choice value="Data engineer"/>
+        <Choice value="Data analyst / BI"/>
+        <Choice value="Data scientist"/>
+        <Choice value="AI/ML engineer"/>
+        <Choice value="None of these"/>
+      </Choices>
+      <Header value="Asks for German, at any level?" size="4"/>
+      <Choices name="asks_german" toName="ad" choice="single-radio" showInline="true" required="true" requiredMessage="Say whether the ad asks for German">
+        <Choice value="Yes"/>
+        <Choice value="No"/>
+      </Choices>
+      <Header value="Open to juniors?" size="4"/>
+      <Choices name="open_to_juniors" toName="ad" choice="single-radio" showInline="true" required="true" requiredMessage="Say whether the job is open to juniors">
+        <Choice value="Yes"/>
+        <Choice value="No"/>
+      </Choices>
+      <Header value="Unclear? Write down the case and how you decided (stays on this computer)" size="5"/>
+      <TextArea name="note" toName="ad" rows="2" editable="true"/>
+    </View>
+  </View>
+</View>

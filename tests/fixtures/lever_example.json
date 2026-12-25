@@ -1,0 +1,92 @@
+[
+  {
+    "additional": "<div><p>Questions? Write to jane.doe@example.com.</p></div>",
+    "additionalPlain": "Questions? Write to jane.doe@example.com.",
+    "categories": {
+      "commitment": "Full-time",
+      "department": "Tech",
+      "location": "Remote",
+      "team": "Data",
+      "allLocations": [
+        "Remote"
+      ]
+    },
+    "createdAt": 1785156639839,
+    "description": "<div><p>Help us understand our customers.</p></div>",
+    "descriptionPlain": "Help us understand our customers.",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "lists": [
+      {
+        "text": "Your profile",
+        "content": "<li>SQL &amp; dbt</li><li>Python is a plus</li>"
+      }
+    ],
+    "salaryRange": {
+      "min": 52500,
+      "max": 60000,
+      "currency": "EUR",
+      "interval": "per-year-salary"
+    },
+    "text": "Data Analyst (m/f/d) ",
+    "country": "DE",
+    "workplaceType": "remote",
+    "hostedUrl": "https://jobs.eu.lever.co/example/00000000-0000-4000-8000-000000000001",
+    "applyUrl": "https://jobs.eu.lever.co/example/00000000-0000-4000-8000-000000000001/apply",
+    "opening": "",
+    "openingPlain": "",
+    "descriptionBody": "<div><p>Help us understand our customers.</p></div>",
+    "descriptionBodyPlain": "Help us understand our customers."
+  },
+  {
+    "additional": "",
+    "additionalPlain": "",
+    "categories": {
+      "commitment": "Full-time",
+      "location": "Singapore",
+      "team": "Data",
+      "allLocations": [
+        "Singapore"
+      ]
+    },
+    "createdAt": 1797075639173,
+    "description": "<div><p>Singapore based.</p></div>",
+    "descriptionPlain": "Singapore based.",
+    "id": "00000000-0000-4000-8000-000000000002",
+    "lists": [],
+    "text": "Data Analyst",
+    "country": "SG",
+    "workplaceType": "onsite",
+    "hostedUrl": "https://jobs.eu.lever.co/example/00000000-0000-4000-8000-000000000002",
+    "applyUrl": "https://jobs.eu.lever.co/example/00000000-0000-4000-8000-000000000002/apply",
+    "opening": "",
+    "openingPlain": "",
+    "descriptionBody": "<div><p>Singapore based.</p></div>",
+    "descriptionBodyPlain": "Singapore based."
+  },
+  {
+    "additional": "",
+    "additionalPlain": "",
+    "categories": {
+      "commitment": "Full-time",
+      "location": "Berlin",
+      "team": "Sales",
+      "allLocations": [
+        "Berlin"
+      ]
+    },
+    "createdAt": 1797075639173,
+    "description": "<div><p>Sell things.</p></div>",
+    "descriptionPlain": "Sell things.",
+    "id": "00000000-0000-4000-8000-000000000003",
+    "lists": [],
+    "text": "Account Executive",
+    "country": "DE",
+    "workplaceType": "hybrid",
+    "hostedUrl": "https://jobs.eu.lever.co/example/00000000-0000-4000-8000-000000000003",
+    "applyUrl": "https://jobs.eu.lever.co/example/00000000-0000-4000-8000-000000000003/apply",
+    "opening": "",
+    "openingPlain": "",
+    "descriptionBody": "<div><p>Sell things.</p></div>",
+    "descriptionBodyPlain": "Sell things."
+  }
+]

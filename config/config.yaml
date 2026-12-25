@@ -1,0 +1,160 @@
+# Settings for `jobmarket`. Every run saves a copy of these settings in data/raw/<run>/run.json,
+# so any result can be traced back to the exact settings that produced it.
+
+search:
+  # Keywords sent to sources that have a search (Bundesagentur für Arbeit).
+  queries:
+    - Data Engineer
+    - Machine Learning Engineer
+    - AI Engineer
+    - MLOps
+    - Analytics Engineer
+    - Data Analyst
+    - Business Intelligence
+    - Data Scientist
+    - KI Entwickler
+  # A job is kept if its title contains one of these (whole words, any case) ...
+  title_keywords:
+    # data engineer
+    - data engineer
+    - data engineers
+    - data engineering
+    - dateningenieur
+    - dateningenieurin
+    - analytics engineer
+    - analytics engineering
+    - data platform
+    - data warehouse
+    - dwh
+    - etl
+    - big data
+    # data analyst and BI
+    - data analyst
+    - data analysts
+    - data analysis
+    - data analytics
+    - datenanalyst
+    - datenanalystin
+    - datenanalyse
+    - product analyst
+    - product analytics
+    - business intelligence
+    - bi
+    # data scientist
+    - data scientist
+    - data scientists
+    - data science
+    - datenwissenschaftler
+    - datenwissenschaftlerin
+    - applied scientist
+    - decision scientist
+    - statistician
+    - statistiker
+    - statistikerin
+    # AI and machine learning
+    - machine learning
+    - maschinelles lernen
+    - deep learning
+    - reinforcement learning
+    - computer vision
+    - artificial intelligence
+    - künstliche intelligenz
+    - generative ai
+    - ml
+    - mlops
+    - llm
+    - llms
+    - nlp
+    - ai specialist
+    - ki spezialist
+    - ki spezialistin
+  # ... or one of these topics and one of these roles, anywhere in the title, for example
+  # "Senior Software Engineer - AI Platform". Some titles that match are other jobs: the role
+  # the AI reads later decides.
+  title_topics: [ai, ki, genai, agentic, data]
+  title_roles: [
+    engineer, engineers, engineering, ingenieur, ingenieurin, developer, developers,
+    entwickler, entwicklerin, entwicklung, architect, architekt, architektin,
+    scientist, scientists, research, researcher, wissenschaftler, wissenschaftlerin,
+    analyst, analysts, analystin,
+  ]
+  location: null        # e.g. "Berlin" (Bundesagentur only); null = all of Germany
+  radius_km: 25         # used together with location
+  max_age_days: 7       # how many days back the Bundesagentur and Arbeitnow are read (1-100)
+  max_jobs_per_source: 1000 # a safety net; a run that reaches it says so
+
+sources:
+  # Paused: its terms forbid automated collection. Keep it off until it gives permission
+  # (docs/decisions/0004-pause-arbeitsagentur.md).
+  arbeitsagentur: { enabled: false }
+  # The whole feed is read (26 pages on 2026-12-22). A run that stops at max_pages says so.
+  arbeitnow: { enabled: true, max_pages: 40, page_delay_s: 3 }
+  greenhouse: { enabled: true }   # companies listed in companies_file
+  ashby: { enabled: true }
+  lever: { enabled: true }
+  personio: { enabled: true }
+
+companies_file: config/companies.yaml
+request_delay_s: 1.0    # pause between two requests to the same source
+
+storage:
+  raw_dir: data/raw          # one folder per run, never changed
+  database: data/jobs.duckdb # rebuilt from raw_dir at any time
+
+llm:
+  # Which OpenAI-compatible API answers. Switching provider = changing these two lines.
+  #   openrouter  https://openrouter.ai   (key in LLM_API_KEY; free models end in ":free")
+  #   openai      https://platform.openai.com   (key in LLM_API_KEY)
+  #   ollama      a local Ollama on this computer, e.g. model: qwen2.5:7b (no key needed)
+  #   custom      any other OpenAI-compatible server: also set base_url
+  provider: openrouter
+  model: openai/gpt-oss-20b:free
+  base_url: null              # only for provider: custom
+  api_key_env: LLM_API_KEY    # name of the environment variable that holds the key
+  temperature: 0              # 0 = as repeatable as the model allows
+  structured_output: true     # send the answer format as a JSON Schema
+  delay_s: 3                  # pause between calls (free models allow about 20 per minute)
+  max_input_chars: null       # null = send the whole ad; a number shortens long ads
+
+  # What to extract from every ad. All available fields are listed in docs/extraction.md.
+  fields:
+    - must_have_skills
+    - nice_to_have_skills
+    - role
+    - seniority
+    - years_experience_min
+    - ad_language
+    - german_level
+    - english_level
+    - remote_policy
+    - contract_type
+    - salary_min_eur_year
+    - salary_max_eur_year
+    - visa_sponsorship
+
+  # Your own fields. type: text | number | integer | boolean | list | groups | choice
+  custom_fields: []
+  #  - name: on_call_duty
+  #    type: boolean
+  #    description: true if the job includes on-call or weekend duty.
+  #  - name: team_language
+  #    type: choice
+  #    choices: [english, german, mixed, unknown]
+  #    description: The main working language of the team.
+
+  prompt_file: prompts/extract.md
+  skills_file: config/skills.yaml   # spellings mapped to one name, e.g. "PySpark" -> Spark
+  cache_dir: data/llm_cache         # every answer is kept here and never paid for twice
+
+# What counts for `jobmarket path` (docs/learning-path.md).
+learning_path:
+  within_reach: 0.5   # a job is within reach when you know this share of its must-have skills
+  max_age_days: 90    # only jobs first seen in this many days count
+  min_must_haves: 2   # a job that names fewer must-have skills is not counted
+  min_jobs: 50        # a role with fewer counted jobs gets no figures yet
+
+# The hand-labelled ads that the extraction is measured against (docs/gold-set.md).
+gold:
+  folder: data/gold                   # the drawn ads with their texts: stays on your machine
+  labels_file: gold/gold_set.jsonl    # labels and ad numbers only, so it can be public
+  setup_file: config/labelling.xml    # the labelling screen
